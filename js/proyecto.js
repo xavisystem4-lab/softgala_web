@@ -20,6 +20,8 @@
   const miniat = (v, k) => `<button aria-label="Imagen ${k + 1}">${v.tipo === 'img' ? `<img src="${v.src}" alt="">` : `<span>${k + 1}</span>`}</button>`;
   const ant = P[(i - 1 + P.length) % P.length], sig = P[(i + 1) % P.length];
   const pasos = p.pasos || [];
+  const prio = (window.SG_PRIORIDAD || {})[p.id];
+  const ICP = ['📦', '🧮', '💵'];
 
   $('#resena').innerHTML = `
   <section class="heroe pr-heroe">
@@ -33,6 +35,7 @@
         <div class="pr-chips">${p.tec.map((t, k) => `<span style="--i:${k}">${t}</span>`).join('')}</div>
         <div class="acciones">
           <a class="btn btn-p wa" data-msg="${msg}" href="#">Quiero un sistema así</a>
+          ${prio ? '<a class="btn btn-s" href="#prioridad">Inventario, costos y dinero ↓</a>' : ''}
           ${pasos.length ? '<a class="btn btn-s" href="#como-funciona">Cómo funciona ↓</a>' : ''}
           ${p.sitio ? `<a class="btn btn-s" href="${p.sitio}" target="_blank" rel="noopener">¿De qué se trata? ↗</a>` : ''}
         </div>
@@ -46,6 +49,14 @@
       </div>
     </div>
   </section>
+
+  ${prio ? `
+  <section class="bloque pr-prio-sec" id="prioridad">
+    <div class="contenedor">
+      <div class="encabezado centro aparece"><span class="kicker">nuestra prioridad</span><h2>Control de inventario, costos y dinero</h2><p>En todo punto de venta de SoftGala lo primero es que sepas qué tienes, cuánto te cuesta y cuánto dinero entra.</p></div>
+      <div class="pr-prio">${prio.map((x, k) => `<article class="aparece" style="--i:${k}"><span class="pr-prio-ic">${ICP[k]}</span><h3>${x[0]}</h3><p>${x[1]}</p><ul>${x[2].map(y => `<li>${y}</li>`).join('')}</ul></article>`).join('')}</div>
+    </div>
+  </section>` : ''}
 
   ${pasos.length ? `
   <section class="bloque" id="como-funciona">

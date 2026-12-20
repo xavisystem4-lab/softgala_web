@@ -276,6 +276,19 @@
   .logo img{border-radius:9px}
   .marco img{width:100%}
   @media (max-width:900px){.escena.ancha{min-height:0;padding:30px 0}.escena.ancha .aviso-flotante.a1{right:0;top:-24px}.escena.ancha .aviso-flotante.a2{left:0;bottom:-30px}}
+
+.prioridad{padding:90px 0 40px;background:radial-gradient(900px 420px at 50% 0,rgba(var(--acc-rgb,255,121,0),.16),transparent 70%)}
+.prio-rej{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.prio{position:relative;border-radius:24px;padding:28px 26px;background:#fff;border:1px solid rgba(0,0,0,.07);border-top:4px solid var(--naranja);box-shadow:0 24px 50px -30px rgba(0,0,0,.35)}
+.prio .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--naranja);color:#fff;margin-bottom:16px}
+.prio .ic svg{width:26px;height:26px}
+.prio .n{position:absolute;top:20px;right:24px;font-size:46px;font-weight:800;opacity:.12;line-height:1}
+.prio h3{font-size:22px;margin-bottom:8px}
+.prio p{opacity:.85;line-height:1.55;margin-bottom:14px}
+.prio ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.prio li{display:flex;gap:9px;align-items:flex-start;font-size:15px}
+.prio li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--ambar)}
+@media(max-width:900px){.prio-rej{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="sin-js">
@@ -284,6 +297,7 @@
   <div class="contenedor">
     <a class="logo" href="#inicio"><img src="../assets/portafolio/softgala-hoteles-logo.webp" alt=""><div><b>SOFTGALA</b><span>HOTELES</span></div></a>
     <nav aria-label="Secciones">
+      <a href="#prioridad">Inventario</a>
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#funciones">Funciones</a>
       <a href="#beneficios">Beneficios</a>
@@ -299,7 +313,7 @@
 <div class="menu-fondo" id="menu-fondo" hidden></div>
 <div class="menu-panel" id="menu-panel" role="dialog" aria-modal="true" aria-label="Menú" hidden>
   <div class="menu-cab"><b>¿Qué quieres conocer?</b><button type="button" class="menu-cerrar" id="menu-cerrar" aria-label="Cerrar menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-  <nav class="menu-rejilla" aria-label="Menú de secciones"><a class="menu-op c1" href="#problema"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span><span><b>El reto</b><small>Un hotel tiene mil detalles, y todos cuest</small></span></a><a class="menu-op c2" href="#como-funciona"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/></svg></span><span><b>Cómo funciona</b><small>Paso a paso</small></span></a><a class="menu-op c3" href="#funciones"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span><span><b>Funciones</b><small>Todo lo que incluye</small></span></a><a class="menu-op c7" href="#beneficios"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Beneficios</b><small>Antes y después</small></span></a><a class="menu-op c8" href="#seguridad"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Confianza</b><small>Tu información protegida</small></span></a><a class="menu-op c9" href="#preguntas"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><span><b>Preguntas</b><small>Resolvemos tus dudas</small></span></a></nav>
+  <nav class="menu-rejilla" aria-label="Menú de secciones"><a class="menu-op c1" href="#prioridad"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span><b>Inventario y dinero</b><small>Nuestra prioridad</small></span></a><a class="menu-op c1" href="#problema"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span><span><b>El reto</b><small>Un hotel tiene mil detalles, y todos cuest</small></span></a><a class="menu-op c2" href="#como-funciona"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/></svg></span><span><b>Cómo funciona</b><small>Paso a paso</small></span></a><a class="menu-op c3" href="#funciones"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span><span><b>Funciones</b><small>Todo lo que incluye</small></span></a><a class="menu-op c7" href="#beneficios"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Beneficios</b><small>Antes y después</small></span></a><a class="menu-op c8" href="#seguridad"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Confianza</b><small>Tu información protegida</small></span></a><a class="menu-op c9" href="#preguntas"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><span><b>Preguntas</b><small>Resolvemos tus dudas</small></span></a></nav>
   <a class="boton whatsapp menu-wa" href="https://wa.me/526863194928?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20SoftGala%20Hoteles" target="_blank" rel="noopener">Solicita tu demostración por WhatsApp</a>
 </div>
 
@@ -325,6 +339,13 @@
     </div>
   </section>
 
+  
+  <section class="prioridad" id="prioridad">
+    <div class="contenedor">
+      <div class="cabeza revela"><span class="eti">Nuestra prioridad</span><h2>Control de inventario, costos y dinero</h2><p>En todo punto de venta de SoftGala lo primero es que sepas qué tienes, cuánto te cuesta y cuánto dinero entra.</p></div>
+      <div class="prio-rej"><article class="prio revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><span class="n">1</span><h3>Control de inventario</h3><p>Consumos y productos que se cargan a la habitación quedan registrados y descontados.</p><ul><li>Consumos por habitación</li><li>Productos con existencias</li><li>Cada hotel con su inventario</li></ul></article><article class="prio revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></div><span class="n">2</span><h3>Costos</h3><p>Información por hotel para saber cuánto deja cada habitación y cada servicio.</p><ul><li>Ingresos por habitación</li><li>Resultados por hotel</li><li>Reportes por periodo</li></ul></article><article class="prio revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span class="n">3</span><h3>Dinero</h3><p>Pagos, anticipos y caja de recepción cuadrados en cada turno.</p><ul><li>Caja de recepción por turno</li><li>Anticipos y pagos</li><li>Cargos a la habitación</li></ul></article></div>
+    </div>
+  </section>
   <section class="problema" id="problema">
     <div class="contenedor">
       <div class="cabeza revela"><span class="eti">El reto</span><h2>Un hotel tiene mil detalles, y todos cuestan dinero</h2><p>Habitaciones sin limpiar, reservaciones dobles o una caja que no cuadra afectan al huésped y a tus números.</p></div>
