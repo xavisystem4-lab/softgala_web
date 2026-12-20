@@ -32,41 +32,40 @@
       ]
     },
     {
-      nombre: 'Enlace Móvil SoftGala', tipo: 'Servidor de enlace para SoftRestaurant', cliente: 'Producto SoftGala para restaurantes',
+      nombre: 'Enlace Móvil SoftGala', sitio: 'conoce/enlace-movil.html', tipo: 'Servidor de enlace para SoftRestaurant', cliente: 'Producto SoftGala para restaurantes',
       f: ['escritorio', 'pos', 'hardware'],
       desc: 'App de Windows que se instala en la PC del restaurante y funciona como puente seguro entre SoftRestaurant 11 y los celulares de los meseros: lee mesas, meseros y menú, recibe las comandas y las registra en SoftRestaurant. Los celulares nunca tocan la base de datos.',
       puntos: ['Detecta SoftRestaurant y su base de datos automáticamente', 'Panel con estado del enlace, teléfonos conectados y comandas', 'Ticket configurable y apertura de cajón de dinero', 'Licencia por cliente y actualización con un botón'],
       tec: ['C# · .NET', 'WPF', 'SQL Server', 'Windows'],
       vistas: [
-        img('enlace-logo.webp', 'Logotipo de Enlace Móvil', true, 'radial-gradient(circle,#1d4fa8,#070b16 72%)'),
-        mk(win('Enlace Móvil SoftGala · v0.9',
-          lado('ENLACE', ['Estado', 'Dispositivos', 'Meseros', 'Ticket', 'Licencia']) +
-          main(cab('Estado del enlace') + kpis([['SoftRestaurant', 'Conectado'], ['Teléfonos', '4'], ['Comandas hoy', '128']]) +
-            lista([['Galaxy A15 · Carlos', pill('ENLACE ACTIVO')], ['Moto G24 · Ana', pill('ENLACE ACTIVO')], ['Redmi 13 · Luis', pill('SIN SEÑAL', 'w')]]) +
-            `<div class="mk-sub" style="margin-top:auto;text-align:center">Desarrollado por SoftGala · Actualizar versión</div>`)
-        ))
+        img('pf-em-panel.webp', 'Estado del enlace con teléfonos y comandas'),
+        img('pf-em-ticket.webp', 'Editor del ticket con vista previa'),
+        img('pf-em-licencia.webp', 'Licencia del cliente y funciones habilitadas'),
+        img('enlace-logo.webp', 'Logotipo de Enlace Móvil')
       ]
     },
     {
-      nombre: 'Comandero Móvil SoftGala', tipo: 'App Android para meseros', cliente: 'Producto SoftGala para restaurantes',
+      nombre: 'Comandero Móvil SoftGala', sitio: 'conoce/comandero-movil.html', tipo: 'App Android para meseros', cliente: 'Producto SoftGala para restaurantes',
       f: ['android', 'pos'],
       desc: 'App para el celular de los meseros: ven las mesas abiertas, toman la orden con modificadores y notas, y la mandan a cocina al instante a través de Enlace Móvil. Se conecta sola por la red Wi-Fi del restaurante, sin códigos ni configuraciones.',
       puntos: ['Entrada con la misma contraseña del mesero en SoftRestaurant', 'Productos en lista o cuadrícula, con búsqueda y modificadores', 'Barra de estado del enlace y reconexión automática', 'Sin duplicar comandas aunque falle la señal'],
       tec: ['Kotlin', 'Android', 'Wi-Fi local'],
       vistas: [
-        img('comandero-logo.webp', 'Logotipo de Comandero App Meseros', true, 'radial-gradient(circle,#7a3a12,#070b16 72%)'),
-        mk(`<div class="mk-duo">${tel(cab('Mesas', 'Mesero: Carlos') + tiles([['Mesa 1',''],['Mesa 2','$340'],['Mesa 3',''],['Mesa 4','$515'],['Barra 1',''],['Terraza','$120']], 2, 'c') + btn('Nueva comanda'))}${tel(cab('Mesa 4', 'Comanda') + lista([['2 Ramen tonkotsu', '$360'], ['1 Gyozas', '$95'], ['2 Té verde', '$60']]) + `<div class="mk-sub">Nota: sin cebollín</div>` + btn('Enviar a cocina'))}</div>`, '#ff7a1a', '#ffa45c')
+        img('pf-cm-login.webp', 'Acceso del mesero y mapa de mesas'),
+        img('pf-cm-orden.webp', 'Captura de la orden y envío a cocina'),
+        img('comandero-logo.webp', 'Logotipo del Comandero Móvil')
       ]
     },
     {
-      nombre: 'SG-BD', tipo: 'App Android para menús', cliente: 'Producto SoftGala para usuarios de SoftRestaurant',
+      nombre: 'SG-BD', sitio: 'conoce/sg-bd.html', tipo: 'App Android para menús', cliente: 'Producto SoftGala para usuarios de SoftRestaurant',
       f: ['android'],
       desc: 'Crea, edita, importa y exporta menús completos para SoftRestaurant 10 y 11 desde el celular. El menú se puede cargar desde un archivo o con una foto, se revisa y se corrige antes de guardar.',
-      puntos: ['Acceso con PIN de 6 dígitos', 'Licencia ligada al dispositivo', 'Actualización desde la propia app'],
+      puntos: ['Menús para SoftRestaurant 10 y 11', 'Carga desde archivo o con foto del menú', 'Revisión y corrección antes de guardar', 'Acceso con PIN de 6 dígitos', 'Licencia ligada al dispositivo', 'Actualización desde la propia app'],
       tec: ['Kotlin', 'Jetpack Compose', 'Android'],
       vistas: [
-        img('sgbd-logo.webp', 'Logotipo de SG-BD', true, 'radial-gradient(circle,#173a4a,#070b16 70%)'),
-        mk(`<div class="mk-duo">${tel(cab('Productos', 'Grupo: Entradas') + lista([['Nachos supremos', '$120'], ['Alitas BBQ', '$145'], ['Papas gajo', '$70'], ['Dedos de queso', '$95']]) + `<div class="mk-row">${btn('Foto', 1)}${btn('Importar', 1)}</div>` + btn('Revisar'))}${tel(`<div style="display:flex;flex-direction:column;align-items:center;flex:1;gap:8px;text-align:center"><div class="mk-h">Ingresa tu PIN</div><div class="mk-row" style="justify-content:center">${'<i style="width:9px;height:9px;border-radius:50%;background:#ff8a3d;display:inline-block"></i>'.repeat(4)}${'<i style="width:9px;height:9px;border-radius:50%;border:1px solid #6fa8ff;display:inline-block"></i>'.repeat(2)}</div><div style="width:100%;flex:1;display:flex">${tiles([['1'],['2'],['3'],['4'],['5'],['6'],['7'],['8'],['9']], 3)}</div><div class="mk-sub">Desarrollado por SoftGala</div></div>`)}</div>`, '#2f6bff', '#ff8a3d')
+        img('pf-sg-menu.webp', 'PIN de acceso y menú de productos'),
+        img('pf-sg-foto.webp', 'Foto del menú y revisión antes de exportar'),
+        img('sgbd-logo.webp', 'Logotipo de SG-BD')
       ]
     },
     {

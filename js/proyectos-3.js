@@ -29,19 +29,17 @@
       ]
     },
     {
-      nombre: 'Soft Gala POS Restaurantes', tipo: 'Punto de venta en la nube para restaurantes', cliente: 'Producto SoftGala para restaurantes',
+      nombre: 'Soft Gala POS Restaurantes', sitio: 'conoce/softgala-pos.html', tipo: 'Punto de venta en la nube para restaurantes', cliente: 'Producto SoftGala para restaurantes',
       f: ['pos', 'web'],
       desc: 'Sistema web para operar un restaurante completo desde un solo lugar y en tiempo real: mapa de mesas, toma de pedido, pantalla de cocina, cobro, inventario y reportes. Cada persona entra con su cuenta y ve solo lo que corresponde a su función.',
-      puntos: ['Mapa de mesas con asignación por mesero', 'Pantalla de cocina (KDS) con las órdenes al instante', 'Almacenes, inventario y alta de productos', 'Pedidos de Uber Eats, Rappi y DiDi en el mismo sistema', 'Reservas, turnos del personal, facturación y reportes'],
+      puntos: ['Mapa de mesas con asignación por mesero', 'Pantalla de cocina (KDS) con las órdenes al instante', 'Inventario por almacén con costos, mínimos y traspasos', 'Pedidos de Uber Eats, Rappi y DiDi en el mismo sistema', 'Reservas, turnos del personal, facturación y reportes'],
       tec: ['Web', 'JavaScript', 'Supabase'],
       vistas: [
-        img('pos-acceso.webp', 'Pantalla de acceso de Soft Gala POS'),
-        mk(win('Soft Gala POS · Dashboard',
-          lado('SOFT GALA', ['Dashboard', 'Mapa de mesas', 'Toma de pedido', 'Cocina · KDS', 'Inventario', 'Reportes']) +
-          main(cab('Dashboard', 'Hoy · MXN') + kpis([['Ventas hoy', '$18,420'], ['Mesas ocupadas', '9 / 14'], ['En cocina', '6']]) + barras(12) +
-            lista([['Mesa 4 · Ana', pill('Cuenta')], ['Mesa 9 · Luis', pill('En cocina', 'w')]]))
-        , 'pos.softgala.net'), '#1f5cff', '#6fa8ff'),
-        mk(`<div class="mk-duo">${win('', main(cab('Mapa de mesas', 'Salón principal') + tiles([['Mesa 1', ''], ['Mesa 2', '$340'], ['Mesa 3', ''], ['Mesa 4', '$515'], ['Mesa 5', ''], ['Mesa 6', '$120'], ['Barra', ''], ['Terraza 1', '$260']], 4, 'c')), 'Mapa de mesas')}</div>`, '#1f5cff', '#6fa8ff')
+        img('pf-sp-mesas.webp', 'Mapa de mesas de Soft Gala POS'),
+        img('pf-sp-kds.webp', 'Pantalla de cocina con pedidos de mesas y plataformas'),
+        img('pf-sp-inventario.webp', 'Inventario por almacén con costos y mínimos'),
+        img('pf-sp-dashboard.webp', 'Dashboard de ventas en tiempo real'),
+        img('pos-acceso.webp', 'Pantalla real de acceso de Soft Gala POS')
       ]
     },
     {
