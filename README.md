@@ -1,4 +1,4 @@
-# SoftGala — sitio web (softgala.net)
+# SoftGala — sitio web (softgala.com.mx)
 
 Sitio estático de SoftGala: HTML, CSS y JavaScript sin paso de compilación.
 
