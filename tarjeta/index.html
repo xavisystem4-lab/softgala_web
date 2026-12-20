@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Francisco Javier Alva Galaviz | SoftGala</title>
+<meta name="description" content="Tarjeta digital de Francisco Javier Alva Galaviz, Director de SoftGala. Desarrollo de software a la medida.">
+<meta name="theme-color" content="#1f5cff">
+<meta property="og:title" content="Francisco Javier Alva Galaviz · SoftGala">
+<meta property="og:description" content="Director de SoftGala · Software a la medida">
+<meta property="og:image" content="https://softgala-net.netlify.app/tarjeta/tarjeta-softgala.png">
+<meta property="og:url" content="https://softgala-net.netlify.app/tarjeta/">
+<link rel="icon" type="image/png" href="../assets/logo-sg-256.png">
+<link rel="apple-touch-icon" href="../assets/logo-sg-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#1f5cff;--marino:#0b1430;--borde:#e3ebfb;--mute:#6b7a99}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;font-size:min(4.15vw,2.02vh,17px);font-size:min(4.15vw,2.02dvh,17px)}
+body{background:#e9effb;font-family:'Manrope',system-ui,sans-serif;color:var(--marino);height:100vh;height:100dvh;display:flex;justify-content:center;align-items:center;overflow:hidden}
+a{color:inherit;text-decoration:none}
+.tarjeta{position:relative;width:100%;max-width:460px;height:100%;background:#fff;overflow:hidden;box-shadow:0 30px 80px -30px rgba(11,31,92,.35);display:flex;flex-direction:column}
+@media (min-width:500px){.tarjeta{height:min(100%,900px);border-radius:2rem}}
+.cab{position:absolute;left:0;right:0;top:0;height:16.5rem;background:radial-gradient(22rem 14rem at 75% 0%,#6fa8ff,transparent 60%),linear-gradient(160deg,#1f5cff,#1b3fa8 55%,#0b1f5c);clip-path:ellipse(95% 100% at 50% 0%)}
+.cab::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.2px);background-size:18px 18px;mask-image:linear-gradient(115deg,transparent 35%,#000 75%)}
+.cab::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:brilloCab 5s 1s ease-in-out infinite}
+@keyframes brilloCab{0%{left:-50%}40%,100%{left:130%}}
+main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(1.4rem + env(safe-area-inset-top)) 1.15rem calc(1.1rem + env(safe-area-inset-bottom));gap:.55rem}
+.entra{opacity:0;transform:translateY(14px);animation:entra .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes entra{to{opacity:1;transform:none}}
+.top{display:flex;flex-direction:column;align-items:center}
+.marca{display:flex;align-items:center;gap:.45rem;color:#fff;font-family:'Space Grotesk';font-weight:700;font-size:1.45rem;letter-spacing:-.02em}
+.marca span{color:#bcd5ff}
+.marca i{width:.42rem;height:.42rem;border-radius:50%;background:#7fe0b4;box-shadow:0 0 10px #7fe0b4}
+.lema{font-family:'JetBrains Mono';font-weight:500;font-size:.66rem;letter-spacing:.26em;color:#e6efff;margin-top:.2rem;text-transform:uppercase}
+.emb{margin-top:.9rem;width:6.6rem;height:6.6rem;border-radius:50%;padding:.3rem;background:#fff;box-shadow:0 14px 30px -12px rgba(11,31,92,.6),0 0 0 .3rem rgba(255,255,255,.25)}
+.emb div{width:100%;height:100%;border-radius:50%;padding:.18rem;background:conic-gradient(from var(--a,0deg),#2f6bff,#9cc2ff,#2f6bff,#1b3fa8,#2f6bff);animation:gira 5s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes gira{to{--a:360deg}}
+.emb img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:.15rem solid #fff;background:#05070d;display:block}
+h1{font-family:'Space Grotesk';font-weight:700;font-size:1.85rem;line-height:1.05;letter-spacing:-.03em;text-align:center;margin-top:1.25rem}
+h1 span{background:linear-gradient(90deg,#1f5cff,#4d84ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rol{margin-top:.55rem;display:inline-flex;align-items:center;gap:.45rem;font-family:'JetBrains Mono';font-weight:700;font-size:.74rem;color:var(--azul);background:#eaf1ff;border:1.5px solid #c9d9ff;padding:.32rem .85rem;border-radius:999px}
+.rol i{width:.4rem;height:.4rem;border-radius:50%;background:var(--azul)}
+.rapidas{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem}
+.rapidas a{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.65rem .2rem .55rem;border-radius:1rem;background:#fff;border:1.5px solid var(--borde);box-shadow:0 10px 22px -16px rgba(31,92,255,.5);font-size:.72rem;font-weight:700;transition:transform .15s}
+.rapidas a:active,.dato:active,.btn:active{transform:scale(.95)}
+.rapidas span{width:2.4rem;height:2.4rem;border-radius:.75rem;display:grid;place-items:center;background:linear-gradient(135deg,#2f6bff,#1b3fa8);color:#fff}
+.rapidas svg{width:1.2rem;height:1.2rem}
+.guardar{width:100%;display:flex;align-items:center;justify-content:center;gap:.55rem;padding:.85rem;border-radius:1rem;background:linear-gradient(135deg,#1f5cff,#4d84ff);color:#fff;font:800 .95rem 'Manrope';box-shadow:0 14px 26px -14px rgba(31,92,255,.9);position:relative;overflow:hidden}
+.guardar svg{width:1.15rem;height:1.15rem}
+.guardar::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:brillo 3.5s 1.5s ease-in-out infinite}
+@keyframes brillo{0%{left:-60%}35%,100%{left:130%}}
+.datos{width:100%;border-radius:1rem;background:#fff;border:1.5px solid var(--borde);box-shadow:0 10px 22px -18px rgba(31,92,255,.45);overflow:hidden}
+.dato{display:flex;align-items:center;gap:.7rem;padding:.5rem .8rem;transition:transform .15s}
+.dato+.dato{border-top:1.5px solid #eef2fb}
+.dato .ico{width:1.9rem;height:1.9rem;flex:none;border-radius:.6rem;display:grid;place-items:center;background:#eaf1ff;color:var(--azul)}
+.dato .ico svg{width:1rem;height:1rem}
+.dato small{display:block;font-family:'JetBrains Mono';font-size:.6rem;color:var(--mute)}
+.dato b{font-size:.9rem}
+.dato .fl{margin-left:auto;color:#9cb5ea;font-size:1.25rem;font-weight:300}
+.servicios{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem}
+.servicios span{padding:.3rem .6rem;border-radius:999px;background:#f5f8ff;border:1.5px solid var(--borde);font-size:.68rem;font-weight:700;white-space:nowrap}
+.pie{width:100%;display:flex;gap:.6rem;align-items:stretch}
+.qr{flex:none;display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem .6rem .6rem;border-radius:1.1rem;background:linear-gradient(135deg,#1f5cff,#1b3fa8 70%,#0b1f5c);color:#fff;position:relative;overflow:hidden;box-shadow:0 16px 32px -20px rgba(11,31,92,.8)}
+.qr::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.2px);background-size:14px 14px;mask-image:linear-gradient(90deg,transparent 40%,#000)}
+.qr img{position:relative;width:5.4rem;height:5.4rem;background:#fff;padding:.3rem;border-radius:.7rem}
+.qr div{position:relative}
+.qr b{font-family:'Space Grotesk';font-size:1.05rem;display:block}
+.qr p{font-size:.66rem;color:#dbe7ff;margin-top:.15rem;line-height:1.35;max-width:6.2rem}
+.acciones{flex:1;display:flex;flex-direction:column;gap:.5rem}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.4rem;border-radius:1rem;background:#fff;border:1.5px solid var(--borde);font:800 .8rem 'Manrope';color:var(--marino);cursor:pointer;text-align:center;line-height:1.2}
+.btn svg{width:1rem;height:1rem;color:var(--azul);flex:none}
+.btn.port{background:#eef3ff;border-color:#c9d9ff;color:var(--azul)}
+footer{font-size:.66rem;color:var(--mute);text-align:center}
+footer b{color:var(--marino)}
+.aviso{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,40px);opacity:0;background:var(--marino);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;transition:.3s;z-index:5}
+.aviso.ver2{transform:translate(-50%,0);opacity:1}
+.servicios.oculto{display:none}
+</style>
+</head>
+<body>
+<article class="tarjeta">
+ <div class="cab" aria-hidden="true"></div>
+ <main>
+  <div class="top">
+   <div class="marca entra" style="animation-delay:.05s"><i></i><b>Soft<span>Gala</span></b></div>
+   <div class="lema entra" style="animation-delay:.1s">Software a la medida</div>
+   <div class="emb entra" style="animation-delay:.16s"><div><img src="logo-circular.webp" alt="Logotipo de SoftGala"></div></div>
+   <h1 class="entra" style="animation-delay:.24s">Francisco Javier<br><span>Alva Galaviz</span></h1>
+   <span class="rol entra" style="animation-delay:.3s"><i></i>Director · SoftGala</span>
+  </div>
+  <nav class="rapidas entra" style="animation-delay:.38s" aria-label="Contacto rápido">
+   <a href="tel:+526863194928"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>Llamar</a>
+   <a href="https://wa.me/526863194928?text=Hola%20Francisco%2C%20vi%20tu%20tarjeta%20de%20SoftGala." target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span>WhatsApp</a>
+   <a href="mailto:softgalaweb@gmail.com"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>Correo</a>
+   <a href="https://softgala-net.netlify.app"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>Sitio web</a>
+  </nav>
+  <a class="guardar entra" style="animation-delay:.46s" href="Tarjeta-SoftGala-Francisco-Alva-Galaviz.jpg" download="Tarjeta-SoftGala-Francisco-Alva-Galaviz.jpg" id="guardar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Guardar Tarjeta</a>
+  <section class="datos entra" style="animation-delay:.54s">
+   <a class="dato" href="https://wa.me/526863194928" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></span><div><small>Celular y WhatsApp</small><b>+52 686 319 4928</b></div><span class="fl">›</span></a>
+   <a class="dato" href="mailto:softgalaweb@gmail.com"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><small>Correo</small><b>softgalaweb@gmail.com</b></div><span class="fl">›</span></a>
+  </section>
+  <section class="servicios entra" style="animation-delay:.6s" aria-label="Lo que desarrollamos">
+   <span>🧾 Puntos de venta</span><span>📱 Apps Android</span><span>🌐 Sistemas web</span><span>🖥️ Escritorio</span><span>☝️ Huella y checadores</span><span>🏷️ QR y NFC</span>
+  </section>
+  <div class="pie entra" style="animation-delay:.68s">
+   <section class="qr"><img src="qr.svg" alt="Código QR de la tarjeta digital"><div><b>Escanéame</b><p>Guarda mi contacto en tu celular.</p></div></section>
+   <div class="acciones">
+    <button class="btn" id="compartir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</button>
+    <a class="btn port" href="https://softgala-net.netlify.app/#portafolio">Portafolio →</a>
+   </div>
+  </div>
+  <footer class="entra" style="animation-delay:.76s"><b>SoftGala</b> · Desarrollo de software a la medida</footer>
+ </main>
+</article>
+<div class="aviso" id="aviso">Enlace copiado ✓</div>
+<script>
+function ajustar(){const m=document.querySelector('main'),sv=document.querySelector('.servicios');sv.classList.remove('oculto');
+ let t=0;for(const c of m.children)t+=c.offsetHeight;const cs=getComputedStyle(m);t+=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(cs.rowGap)*(m.children.length-1);
+ if(t>m.clientHeight)sv.classList.add('oculto');
+ const tj=document.querySelector('.tarjeta').getBoundingClientRect().top,e=document.querySelector('.emb').getBoundingClientRect(),rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
+ document.querySelector('.cab').style.height=(e.top+e.height-tj+rem*.55)+'px';}
+ajustar();addEventListener('resize',ajustar);document.fonts&&document.fonts.ready.then(ajustar);
+document.getElementById('compartir').addEventListener('click',async()=>{
+ const datos={title:'Francisco Javier Alva Galaviz · SoftGala',text:'Mi tarjeta digital de SoftGala',url:'https://softgala-net.netlify.app/t'};
+ try{ if(navigator.share){ await navigator.share(datos); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+ try{ await navigator.clipboard.writeText(datos.url); }catch(e){}
+ const a=document.getElementById('aviso'); a.classList.add('ver2'); setTimeout(()=>a.classList.remove('ver2'),2200);
+});
+</script>
+</body>
+</html>

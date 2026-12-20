@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftGala | Desarrollo de software a la medida</title>
+<meta name="description" content="SoftGala desarrolla software a la medida: puntos de venta, apps Android, sistemas web y software de escritorio para restaurantes, tiendas y negocios. Conoce nuestro portafolio.">
+<meta name="theme-color" content="#1f5cff">
+<meta property="og:title" content="SoftGala | Desarrollo de software a la medida">
+<meta property="og:description" content="Puntos de venta, apps Android, sistemas web y software de escritorio hechos a la medida de tu negocio.">
+<meta property="og:image" content="https://softgala.net/assets/logo-sg-og.jpg">
+<meta property="og:url" content="https://softgala.net/">
+<link rel="icon" type="image/png" sizes="256x256" href="assets/logo-sg-256.png">
+<link rel="apple-touch-icon" href="assets/logo-sg-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){var d=document.documentElement,ver=false;
+ /* al regresar desde otra página del sitio no se repite la presentación */
+ try{if(sessionStorage.getItem('sg-saltar-intro')==='1'){sessionStorage.removeItem('sg-saltar-intro');ver=true}}catch(e){}
+ if(ver){d.classList.add('listo')}else{d.classList.add('con-intro')}})();
+</script>
+<link rel="preload" as="image" href="assets/kiosco/cac-1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/kiosco/sen-1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/kiosco/kiosco.webp">
+<link rel="stylesheet" href="css/estilos.css?v=18">
+<link rel="stylesheet" href="css/tema.css?v=4">
+<link rel="stylesheet" href="css/promo.css?v=5">
+<link rel="stylesheet" href="css/control-total.css?v=1">
+<link rel="stylesheet" href="css/portafolio-mini.css?v=1">
+<link rel="stylesheet" href="css/novedades.css?v=1">
+<link rel="stylesheet" href="css/punto-venta.css?v=2">
+</head>
+<body>
+<div id="intro" aria-label="Presentación de SoftGala">
+  <div class="i-rejilla"></div>
+  <div class="i-lluvia" id="i-lluvia"></div>
+  <div class="i-centro">
+    <div class="i-emblema">
+      <svg viewBox="0 0 260 260"><defs><linearGradient id="iGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc2ff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient></defs>
+        <circle class="i-aro2" cx="130" cy="130" r="126"/><circle class="i-aro1" cx="130" cy="130" r="118"/></svg>
+      <span class="i-destello"></span>
+      <img src="assets/logo-sg.webp" alt="Emblema de SoftGala">
+    </div>
+    <div class="i-nombre" id="i-nombre"></div>
+    <div class="i-lema" id="i-lema"></div>
+    <div class="i-carga"><div class="i-barra"><i></i></div><div class="i-estado"><span id="i-estado">cargando módulos…</span><b id="i-pct">0%</b></div></div>
+  </div>
+  <button class="i-saltar" id="i-saltar">Saltar ›</button>
+</div>
+<div id="progreso-lectura"></div>
+<div class="simbolos" id="simbolos" aria-hidden="true"></div>
+<div class="rejilla" aria-hidden="true"></div>
+<div class="aura a1" aria-hidden="true"></div>
+<div class="aura a2" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="contenedor">
+    <a class="marca" href="#inicio"><img src="assets/logo-sg.webp" alt="Logo SoftGala">Soft<span>Gala</span></a>
+    <nav class="menu" id="menu">
+      <a href="#novedades">Novedades</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#planes">Planes</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn btn-p wa" data-msg="Hola SoftGala, me interesa un sistema para mi negocio." href="#">WhatsApp</a>
+    </nav>
+    <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- NOVEDADES: SoftGala Centinela y SoftGala Viewer -->
+<section class="nov" id="novedades" aria-label="Novedades de SoftGala">
+  <div class="contenedor">
+    <div class="nov-cab">
+      <span class="nov-etq"><i></i>novedades · diciembre 2026</span>
+      <h2>Lo nuevo de SoftGala</h2>
+      <p>Dos productos nuevos para restaurantes y bares. Conoce de qué se trata cada uno en su sitio.</p>
+    </div>
+    <div class="nov-grid">
+      <article class="nov-card" style="--c:#f26a1b;--c2:#3b2a5c">
+        <span class="nov-nuevo">Nuevo</span>
+        <div class="nov-top">
+          <img class="nov-ico" src="assets/novedades/centinela-icono.webp" alt="" width="72" height="72">
+          <img class="nov-logo" src="assets/novedades/centinela-logo.webp" alt="SoftGala Centinela" width="350" height="120">
+        </div>
+        <h3>Tu restaurante bajo control, desde tu celular</h3>
+        <p>Vigila tu punto de venta las 24 horas: te avisa de cancelaciones, reimpresiones y descuentos sospechosos, y te muestra ventas, cortes de caja y mesas abiertas al instante.</p>
+        <ul class="nov-chips"><li>Alertas antifraude</li><li>Cortes de caja</li><li>Monitor de ventas</li></ul>
+        <div class="nov-acc">
+          <a class="btn btn-p" href="https://softgala-centinela.netlify.app/conoce-centinela.html" target="_blank" rel="noopener">¿De qué se trata? ↗</a>
+          <a class='btn btn-s' href='/proyecto?p=softgala-centinela'>Ver reseña</a>
+        </div>
+      </article>
+      <article class="nov-card" style="--c:#ff7a1a;--c2:#151a2e">
+        <span class="nov-nuevo">Nuevo</span>
+        <div class="nov-top">
+          <img class="nov-ico" src="assets/novedades/viewer-icono.webp" alt="" width="72" height="72">
+          <img class="nov-logo" src="assets/novedades/viewer-logo.webp" alt="SoftGala Viewer" width="350" height="128">
+        </div>
+        <h3>Tus pantallas, controladas desde cualquier lugar</h3>
+        <p>Convierte las TVs de tu negocio en menús digitales que cambias en segundos desde tu celular. Junta varias pantallas como una sola y agrega cintillos con promociones.</p>
+        <ul class="nov-chips"><li>Menús digitales</li><li>Varias pantallas</li><li>Cintillos</li></ul>
+        <div class="nov-acc">
+          <a class="btn btn-p" href="https://softgala-viewer.netlify.app/conoce-softgala-viewer.html" target="_blank" rel="noopener">¿De qué se trata? ↗</a>
+          <a class='btn btn-s' href='/proyecto?p=softgala-viewer'>Ver reseña</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- BANNER: CONTROL TOTAL (inventarios + checadores) -->
+<section class="sgp" id="control-total" aria-label="Control total de tu negocio">
+
+  <div class="sgp-wrap">
+    <div class="sgp-head">
+      <span class="sgp-tag"><i></i> Sistemas SoftGala</span>
+      <h2>Toma el <span>control total</span> de tu negocio</h2>
+      <p class="sgp-lead">Inventarios y almacenes bajo control, y asistencia de tu personal con checadores de huella digital. Todo en un solo sistema, hecho a la medida de tu operación.</p>
+    </div>
+
+    <div class="sgp-grid">
+      <!-- Tarjeta 1: Inventarios y almacenes -->
+      <article class="sgp-card">
+        <div class="sgp-top">
+          <div class="sgp-vis" aria-hidden="true">
+            <span class="sgp-box">STOCK ▲</span>
+            <div class="sgp-bars"><b style="height:60%"></b><b style="height:85%"></b><b style="height:45%"></b><b style="height:100%"></b><b style="height:70%"></b></div>
+          </div>
+          <div>
+            <div class="sgp-kicker">Inventarios · Almacenes</div>
+            <h3>Sistema de inventarios y almacenes</h3>
+            <p>Sabe en todo momento qué tienes, dónde está y cuánto vale.</p>
+          </div>
+        </div>
+        <ul class="sgp-list">
+          <li>Entradas, salidas y traspasos entre almacenes y sucursales</li>
+          <li>Existencias en tiempo real y alertas de stock mínimo</li>
+          <li>Códigos de barras / QR, kardex y reportes de movimientos</li>
+          <li>Pedidos y surtido a sucursales desde un solo lugar</li>
+        </ul>
+      </article>
+
+      <!-- Tarjeta 2: Control de personal con huella -->
+      <article class="sgp-card">
+        <div class="sgp-top">
+          <div class="sgp-vis" aria-hidden="true">
+            <svg class="sgp-fp" width="78" height="92" viewBox="0 0 64 76">
+              <path d="M12 26a20 20 0 0 1 40 0"/>
+              <path d="M8 40c0-4 .3-8 1.3-11.5"/>
+              <path d="M56 40c0-4-.3-8-1.3-11.5"/>
+              <path d="M18 54c-2-5-3-10-3-15a17 17 0 0 1 34 0c0 6-1 11-3 16"/>
+              <path d="M24 64c-3-7-4.5-14-4.5-25a12.5 12.5 0 0 1 25 0c0 9-1.5 17-4.5 25"/>
+              <path d="M32 70c-4-9-6-19-6-31a6 6 0 0 1 12 0c0 10-1.5 20-5 29"/>
+              <path d="M32 39c0 12 1.5 22 5 33"/>
+            </svg>
+            <span class="sgp-scan"></span>
+            <span class="sgp-ok">✓ ENTRADA 08:00</span>
+          </div>
+          <div>
+            <div class="sgp-kicker">Personal · Huella digital</div>
+            <h3>Control de personal con checadores</h3>
+            <p>Registro de asistencia por huella digital, sin tarjetas ni suplantaciones.</p>
+          </div>
+        </div>
+        <ul class="sgp-list">
+          <li>Checadores biométricos de huella digital instalados por nosotros</li>
+          <li>Entradas, salidas, retardos, faltas y horas extra automáticas</li>
+          <li>Horarios y turnos por empleado, reportes y prenómina</li>
+          <li>Consulta desde la nube aunque no estés en el negocio</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sgp-cta">
+      <a class="sgp-btn sgp-btn-p wa" data-msg="Hola SoftGala, quiero una demostración del sistema de inventarios y checadores de huella digital." href="#">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+        Solicita una demostración
+      </a>
+      <a class="sgp-btn sgp-btn-s" href="#planes">Ver planes →</a>
+      <div class="sgp-note">Instalación, capacitación y soporte incluidos</div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var s=document.getElementById('control-total'); if(!s) return;
+      if(!('IntersectionObserver' in window)){s.classList.add('sgp-in');return;}
+      new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){s.classList.add('sgp-in');o.disconnect();} },{threshold:.15}).observe(s);
+    })();
+  </script>
+</section>
+
+<!-- SOFTWARE PUNTO DE VENTA: por qué es importante -->
+<section class="spv" id="punto-de-venta" aria-label="Software punto de venta">
+  <div class="contenedor">
+    <div class="spv-top">
+      <div>
+        <span class="spv-kicker"><i></i>Software punto de venta</span>
+        <h2>Tu negocio necesita un <em>punto de venta</em>, no una libreta</h2>
+        <p class="spv-lead">Un software punto de venta registra cada venta, descuenta el inventario y te dice cuánto debe haber en caja. Deja de adivinar y conoce qué se vende, qué falta y cuánto ganaste hoy, desde la computadora o el celular.</p>
+        <div class="spv-acc">
+          <a class="btn btn-p wa" data-msg="Hola SoftGala, quiero un software punto de venta para mi negocio." href="#">Quiero mi punto de venta</a>
+          <a class="btn btn-s" href="#portafolio">Ver puntos de venta que hicimos</a>
+        </div>
+      </div>
+      <div class="spv-pos-wrap" aria-hidden="true">
+        <div class="spv-pos">
+          <div class="spv-bar"><i></i><i></i><i></i>Punto de venta · Caja 1<b>● En línea</b></div>
+          <div class="spv-body">
+            <div class="spv-prod">
+              <span class="toc">Café americano<em>$45</em></span><span>Latte<em>$60</em></span><span class="toc t2">Croissant<em>$48</em></span>
+              <span>Panini<em>$95</em></span><span class="toc t3">Jugo natural<em>$55</em></span><span>Bagel<em>$55</em></span>
+            </div>
+            <div class="spv-tk">
+              <b class="c">TICKET #1042</b><hr>
+              <div class="l"><span>1 Americano</span><span>$45</span></div>
+              <div class="l l2"><span>1 Croissant</span><span>$48</span></div>
+              <div class="l l3"><span>1 Jugo natural</span><span>$55</span></div>
+              <hr><div class="tot"><span>TOTAL</span><span>$148</span></div>
+              <div class="spv-cobrar">Cobrar</div>
+            </div>
+          </div>
+          <div class="spv-kpis"><div><small>Ventas hoy</small><b>$12,480</b></div><div><small>Tickets</small><b>186</b></div><div><small>Stock bajo</small><b>3</b></div></div>
+        </div>
+        <div class="spv-sello"><i>✓</i>Venta registrada · inventario actualizado</div>
+      </div>
+    </div>
+
+    <div class="spv-sub">
+      <h3>¿Por qué es importante tener uno?</h3>
+      <p>Seis razones por las que un punto de venta se paga solo.</p>
+    </div>
+    <div class="spv-razones">
+      <div class="spv-razon" style="--i:0"><span class="spv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><h4>Cobras más rápido y sin errores</h4><p>Escaneas o tocas el producto y el sistema suma, aplica descuentos y da el cambio. Menos filas y cero cuentas a mano.</p></div>
+      <div class="spv-razon" style="--i:1"><span class="spv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><h4>Inventario siempre al día</h4><p>Cada venta descuenta existencias. Te avisa qué se está acabando y qué no se mueve, antes de que pierdas ventas.</p></div>
+      <div class="spv-razon" style="--i:2"><span class="spv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h4>Adiós a los faltantes</h4><p>Cortes de caja por turno y por cajero, y permisos para cancelar o cambiar precios. Sabes exactamente quién hizo qué.</p></div>
+      <div class="spv-razon" style="--i:3"><span class="spv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h4>Decides con números reales</h4><p>Reportes de lo más vendido, horas pico y ganancias por día, semana o sucursal. Compras mejor y vendes más.</p></div>
+      <div class="spv-razon" style="--i:4"><span class="spv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><h4>Cobras como quiera tu cliente</h4><p>Efectivo, tarjeta, transferencia o dólares, con ticket impreso o factura. Ningún cliente se va sin comprar.</p></div>
+      <div class="spv-razon" style="--i:5"><span class="spv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><h4>Tu negocio en tu celular</h4><p>Consulta ventas y existencias aunque no estés en el local, y abre más sucursales con todo conectado.</p></div>
+    </div>
+
+    <div class="spv-resena">
+      <div class="spv-cifra">+10%<small>FACTURACIÓN EN NOVIEMBRE</small></div>
+      <div>
+        <span class="k">Lo que dicen los datos</span>
+        <p>Según datos de <b>Santander</b> citados por El Cronista México, las pymes que cobran con terminal punto de venta llegan a <b>facturar más de 10 % por encima de su promedio</b> en noviembre. Además, un estudio de <b>Deloitte</b> estima que el uso de efectivo en puntos de venta en México bajaría de 76 % en 2014 a 31 % en 2030. Cada vez más clientes esperan pagar con tarjeta o de forma digital.</p>
+        <span class="fuente">Fuente: <a href="https://www.cronista.com/mexico/finanzas-economia/que-el-invierno-no-congele-tus-ventas-asi-puedes-aumentar-tu-facturacion-hasta-10-al-cierre-del-ano" target="_blank" rel="noopener">El Cronista México, 14 de noviembre de 2025</a></span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){var s=document.getElementById('punto-de-venta');if(!s)return;
+      if(!('IntersectionObserver' in window)){s.classList.add('visible');return;}
+      new IntersectionObserver(function(e,o){if(e[0].isIntersecting){s.classList.add('visible');o.disconnect();}},{threshold:.08}).observe(s);})();
+  </script>
+</section>
+
+
+
+<!-- HÉROE -->
+<section class="heroe" id="inicio">
+  <canvas id="red" aria-hidden="true"></canvas>
+  <div class="contenedor">
+    <div>
+      <span class="etiqueta entra"><i></i>nuevo · mapas interactivos para plazas</span>
+      <h1 class="entra">Desarrollamos <span class="linea-rotar"><span class="rotar" id="rotar">mapas interactivos</span><span class="cursor"></span></span>a la medida de tu negocio</h1>
+      <p class="lead entra">Diseñamos y programamos puntos de venta, apps Android, sistemas web y software de escritorio para restaurantes, cafeterías, tiendas, gimnasios y empresas. Cada línea de código se adapta a cómo trabajas, no al revés.</p>
+      <div class="acciones entra">
+        <a class="btn btn-p wa" data-msg="Hola SoftGala, quiero cotizar un proyecto." href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Escríbenos por WhatsApp</a>
+        <a class="btn btn-s" href="#portafolio">Ver portafolio →</a>
+      </div>
+      <div class="destacado entra">
+        <span class="d-ico">🗺️</span>
+        <div><small>Proyecto destacado</small><b>Mapas interactivos para plazas comerciales</b>
+        <p>Directorio táctil para kiosco, celular y tablet: los visitantes encuentran tiendas, ven rutas paso a paso, el mapa en 3D y se llevan la ruta con un QR. Ya funciona en Plaza La Cachanilla y Plaza Sendero.</p>
+        <div class="d-plazas">
+          <a class='d-plaza' href='/plaza-cachanilla' style='--c:#2fae6a'><span class="d-logo"><img src="assets/mapas/logo-cachanilla.webp" alt=""></span><b>Plaza La Cachanilla</b><small>Mapa interactivo</small><span class="d-ir">Ver proyecto <i>→</i></span></a>
+          <a class='d-plaza' href='/plaza-sendero' style='--c:#1f8fe0'><span class="d-logo"><img src="assets/sendero/logo.webp" alt=""></span><b>Plaza Sendero</b><small>Directorio 3D</small><span class="d-ir">Ver proyecto <i>→</i></span></a>
+        </div>
+        <a class="wa d-quiero" data-msg="Hola SoftGala, me interesa un mapa interactivo para mi plaza." href="#">Quiero uno para mi plaza</a></div>
+      </div>
+      <div class="cifras entra">
+        <div><b data-cuenta="16">0</b><span>proyectos desarrollados</span></div>
+        <div><b>3</b><span>plataformas: Windows · Android · Web</span></div>
+        <div><b>100%</b><span>a la medida de tu operación</span></div>
+      </div>
+    </div>
+    <div class="kioscos" id="kiosco" aria-label="Kioscos con los mapas interactivos de Plaza La Cachanilla y Plaza Sendero">
+      <div class="k-par">
+      <div class="kiosco-escena" data-plaza="cac">
+        <div class="k-etq" style="--c:#2fae6a"><img class="k-logo" src="assets/mapas/logo-cachanilla.webp" alt=""><div><b>Plaza La Cachanilla</b><span>Mapa interactivo</span></div></div>
+        <div class="kiosco">
+          <div class="k-pantalla"><span class="k-brillo"></span><span class="k-onda"></span><span class="k-dedo"><svg viewBox="0 0 64 64"><path d="M26 6c3 0 5 2.3 5 5.2V30l2-.3V24c0-2.8 2-5 4.8-5s4.7 2.2 4.7 5v6.6l1.4-.2V27c0-2.7 2-4.8 4.6-4.8S53 24.3 53 27v4.8c.7-.2 1.4-.3 2.1-.3 2.6 0 4.4 2 4.4 4.6v9.5C59.5 55.4 51 62 41.6 62H35c-6.4 0-11-3.2-14.8-8.6L9.8 38.6c-1.6-2.3-1.1-5.4 1.2-7 2.2-1.5 5.2-1 6.8 1.1l3.2 4.3V11.2C21 8.3 23.1 6 26 6z" fill="#fff" stroke="#0b1430" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span class="k-paso">Toca una zona</span></div>
+          <img class="k-marco" src="assets/kiosco/kiosco.webp" alt="Kiosco táctil de Plaza La Cachanilla">
+          <span class="k-luz"></span>
+        </div>
+        <div class="k-sombra"></div>
+      </div>
+      <div class="kiosco-escena" data-plaza="sen">
+        <div class="k-etq" style="--c:#1f8fe0"><img class="k-logo" src="assets/sendero/logo.webp" alt=""><div><b>Plaza Sendero</b><span>Directorio 3D</span></div></div>
+        <div class="kiosco">
+          <div class="k-pantalla"><span class="k-brillo"></span><span class="k-onda"></span><span class="k-dedo"><svg viewBox="0 0 64 64"><path d="M26 6c3 0 5 2.3 5 5.2V30l2-.3V24c0-2.8 2-5 4.8-5s4.7 2.2 4.7 5v6.6l1.4-.2V27c0-2.7 2-4.8 4.6-4.8S53 24.3 53 27v4.8c.7-.2 1.4-.3 2.1-.3 2.6 0 4.4 2 4.4 4.6v9.5C59.5 55.4 51 62 41.6 62H35c-6.4 0-11-3.2-14.8-8.6L9.8 38.6c-1.6-2.3-1.1-5.4 1.2-7 2.2-1.5 5.2-1 6.8 1.1l3.2 4.3V11.2C21 8.3 23.1 6 26 6z" fill="#fff" stroke="#0b1430" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span class="k-paso">Toca para explorar</span></div>
+          <img class="k-marco" src="assets/kiosco/kiosco.webp" alt="Kiosco táctil de Plaza Sendero">
+          <span class="k-luz"></span>
+        </div>
+        <div class="k-sombra"></div>
+      </div>
+      </div>
+      <div class="k-rasgos"><span>📍 Rutas paso a paso</span><span>🧊 Mapa 3D</span><span>📱 QR al celular</span><span>🌐 4 idiomas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CINTA DE TECNOLOGÍAS -->
+<div class="cinta" aria-label="Tecnologías">
+  <div class="pista" id="pista">
+    <span>C# · .NET 8</span><span>WPF · WinUI 3</span><span>Kotlin · Jetpack Compose</span><span>React · TypeScript</span><span>Node.js · NestJS</span><span>PostgreSQL</span><span>SQL Server</span><span>SQLite</span><span>Supabase</span><span>Netlify</span><span>GitHub Actions</span><span>Lectores de huella</span><span>Impresoras de tickets</span><span>Códigos QR · NFC</span>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="bloque" id="servicios">
+  <div class="contenedor">
+    <div class="encabezado aparece">
+      <span class="kicker">servicios</span>
+      <h2>Software completo, de la idea a la instalación</h2>
+      <p>Programamos cada parte del sistema: la app que usa tu personal, el panel donde ves tus números y la conexión con el hardware de tu negocio.</p>
+    </div>
+    <div class="servicios">
+      <article class="tarjeta aparece"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9h4M7 12h7"/></svg></div><h3>Puntos de venta</h3><p>Cobro rápido, mesas, comandas a cocina o barra, cortes de caja y varias sucursales, aun sin internet.</p></article>
+      <article class="tarjeta aparece"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></div><h3>Apps Android</h3><p>Comanderos para meseros, apps de cobro y de gestión que se conectan a tu sistema por Wi-Fi o por la nube.</p></article>
+      <article class="tarjeta aparece"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 7h20M8 21h8"/></svg></div><h3>Software de escritorio</h3><p>Aplicaciones para Windows con instalador, modo día y noche y botón de actualización automática.</p></article>
+      <article class="tarjeta aparece"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Sistemas web y nube</h3><p>Paneles administrativos, ERP, sitios y landing pages con base de datos segura en la nube.</p></article>
+      <article class="tarjeta aparece"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 11c0 3-1 6-3 8M8 11a4 4 0 0 1 8 0c0 2 0 4-1 6M5 12a7 7 0 0 1 14 0c0 1.5-.2 3-.6 4.3M12 7v0"/></svg></div><h3>Integración de hardware</h3><p>Lectores de huella, relojes checadores, impresoras de tickets y etiquetas, cajones de dinero, QR y NFC.</p></article>
+      <article class="tarjeta aparece"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div><h3>Licencias y soporte</h3><p>Licencias por cliente y por equipo, actualizaciones desde la propia app y acompañamiento continuo.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section class="bloque" id="portafolio">
+  <div class="contenedor">
+    <div class="encabezado centro aparece">
+      <span class="kicker">portafolio</span>
+      <h2>Proyectos que ya están trabajando</h2>
+      <p>Una muestra de los sistemas que hemos desarrollado. Toca cualquier proyecto para ver su reseña y cómo funciona.</p>
+    </div>
+    <div class="filtros aparece" id="filtros">
+      <button class="activo" data-f="todos">Todos</button>
+      <button data-f="pos">Punto de venta</button>
+      <button data-f="escritorio">Escritorio</button>
+      <button data-f="android">Android</button>
+      <button data-f="web">Web</button>
+      <button data-f="hardware">Hardware</button>
+    </div>
+    <div class="grid-port" id="grid-port"></div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="bloque" id="proceso">
+  <div class="contenedor proceso">
+    <div class="encabezado aparece sticky-proceso">
+      <span class="kicker">proceso</span>
+      <h2>Así construimos tu sistema</h2>
+      <p>Trabajamos por etapas cortas: ves avances reales desde la primera semana y cada versión se instala y se actualiza sin complicaciones.</p>
+      <div class="acciones" style="margin-top:28px"><a class="btn btn-p wa" data-msg="Hola SoftGala, quiero agendar un diagnóstico para mi negocio." href="#">Agendar diagnóstico</a></div>
+    </div>
+    <div class="gitlog" id="gitlog">
+      <div class="progreso" id="progreso"></div>
+      <div class="commit aparece"><span class="hash">a1f9c02 · diagnóstico</span><h3>Entendemos tu operación</h3><p>Analizamos cómo vendes, cobras y controlas tu negocio antes de escribir una sola línea de código.</p></div>
+      <div class="commit aparece"><span class="hash">b7e41d8 · diseño</span><h3>Diseño y prototipo</h3><p>Definimos pantallas, colores y flujo con tu marca. Apruebas cómo se verá antes de programarlo.</p></div>
+      <div class="commit aparece"><span class="hash">c3d02a6 · desarrollo</span><h3>Programación por entregas</h3><p>Construimos el sistema en versiones funcionales que puedes probar con tu equipo.</p></div>
+      <div class="commit aparece"><span class="hash">d58b9f1 · instalación</span><h3>Instalación y capacitación</h3><p>Instalamos en tus equipos, conectamos el hardware y capacitamos a tu personal.</p></div>
+      <div class="commit aparece"><span class="hash">e90aa47 · soporte</span><h3>Soporte y actualizaciones</h3><p>Seguimos contigo: mejoras, nuevas funciones y actualizaciones desde la misma app.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section class="bloque" id="planes">
+  <div class="contenedor">
+    <div class="encabezado centro aparece">
+      <span class="kicker">planes</span>
+      <h2>Un plan para cada tamaño de negocio</h2>
+      <p>Cotizamos según el tamaño y las necesidades de tu operación.</p>
+    </div>
+    <div class="planes">
+      <article class="plan aparece"><h3>Esencial</h3><p>Para negocios de un solo local que inician con su sistema.</p>
+        <ul><li>Punto de venta y cobro rápido</li><li>Control de inventario básico</li><li>Reportes de venta diarios</li><li>Soporte por WhatsApp</li></ul>
+        <a class="btn btn-s wa" data-msg="Hola SoftGala, quiero cotizar el plan Esencial." href="#">Solicitar cotización</a></article>
+      <article class="plan destacado aparece"><span class="insignia">Más popular</span><h3>Profesional</h3><p>Para restaurantes, bares y tiendas con operación diaria activa.</p>
+        <ul><li>Todo lo de Esencial</li><li>Comandas en tiempo real a cocina o barra</li><li>App Android para meseros</li><li>Roles y permisos de personal</li><li>Analítica y reportes avanzados</li><li>Soporte prioritario</li></ul>
+        <a class="btn btn-p wa" data-msg="Hola SoftGala, quiero cotizar el plan Profesional." href="#">Solicitar cotización</a></article>
+      <article class="plan aparece"><h3>Empresarial</h3><p>Para cadenas y negocios con varias sucursales.</p>
+        <ul><li>Todo lo de Profesional</li><li>Panel multisucursal en la nube</li><li>Desarrollo de funciones a la medida</li><li>Integración con tu hardware</li><li>Acompañamiento dedicado</li></ul>
+        <a class="btn btn-s wa" data-msg="Hola SoftGala, quiero cotizar el plan Empresarial." href="#">Solicitar cotización</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="bloque" id="contacto" style="padding-bottom:0">
+  <div class="contenedor">
+    <div class="cta aparece">
+      <div>
+        <span class="kicker">contacto</span>
+        <h2>¿Listo para modernizar tu negocio?</h2>
+        <p>Cuéntanos qué necesitas y te respondemos por WhatsApp con una propuesta para tu negocio.</p>
+        <div class="acciones">
+          <a class="btn btn-p wa" data-msg="Hola SoftGala, quiero información para mi negocio." href="#">Escríbenos por WhatsApp →</a>
+        </div>
+      </div>
+      <div class="consola">
+        <span style="color:#56678c">$</span> softgala contacto<br>
+        <b>✓</b> WhatsApp: <a class="wa" data-msg="Hola SoftGala" href="#">+52 686 319 4928</a><br>
+        <b>✓</b> Web: <a href="https://softgala.net">softgala.net</a><br>
+        <b>✓</b> Atención: lunes a sábado<br>
+        <span style="color:#56678c">$</span> <span class="cursor" style="height:1em"></span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <a class="marca" href="#inicio"><img src="assets/logo-sg.webp" alt="">Soft<span>Gala</span></a>
+    <nav><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#planes">Planes</a><a href='/privacidad'>Aviso de Privacidad</a><a href='javier/'>El desarrollador</a></nav>
+    <small>© <span id="anio">2026</span> SoftGala. Todos los derechos reservados.</small>
+  </div>
+</footer>
+
+<a class="wa-flot wa" data-msg="Hola SoftGala, quiero información." href="#" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true">
+  <span class="titulo" id="visor-titulo"></span>
+  <button class="cerrar" id="visor-cerrar" aria-label="Cerrar">×</button>
+  <div class="caja" id="visor-caja"></div>
+</div>
+
+<script src="js/portafolio.js?v=6"></script>
+<script src="js/proyectos-1.js?v=6"></script>
+<script src="js/proyectos-2.js?v=6"></script>
+<script src="js/proyectos-3.js?v=2"></script>
+<script src="js/proyectos-4.js?v=1"></script>
+<script src="js/resenas.js?v=3"></script>
+<script src="js/sitio.js?v=18"></script>
+<script src="js/intro.js?v=11"></script>
+<script src="js/kiosco.js?v=20"></script>
+<script src="js/intro-sonido.js?v=13"></script>
+<script src="js/promo.js?v=7"></script>
+</body>
+</html>

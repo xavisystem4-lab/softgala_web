@@ -1,0 +1,102 @@
+/* ===== Ventana emergente de temporada: BLACK FRIDAY =====
+   Para quitarla al terminar la temporada: borrar el <link> de promo.css y el <script> de promo.js en index.html */
+.bf-capa{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px;background:rgba(3,6,20,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .4s}
+.bf-capa.ver{opacity:1;pointer-events:auto}
+html.bf-abierto body{overflow:hidden}
+.bf{position:relative;width:min(460px,100%);border-radius:28px;overflow:hidden;color:#fff;text-align:center;
+  background:radial-gradient(420px 260px at 50% -10%,rgba(47,107,255,.65),transparent 70%),linear-gradient(180deg,#0a0f22 0%,#05070d 100%);
+  box-shadow:0 40px 90px -30px rgba(31,92,255,.75),0 0 0 1px rgba(111,168,255,.25);
+  transform:translateY(30px) scale(.92);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.25,1.15),opacity .4s}
+.bf-capa.ver .bf{transform:none;opacity:1}
+/* borde de luz que gira */
+.bf::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--bfa,0deg),transparent 0 60%,#2f6bff 72%,#9cc2ff 80%,transparent 92%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:bfGira 3.5s linear infinite}
+@property --bfa{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes bfGira{to{--bfa:360deg}}
+/* puntitos de fondo */
+.bf::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(156,194,255,.22) 1px,transparent 1.6px) 0 0/18px 18px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 60%);mask-image:linear-gradient(180deg,#000,transparent 60%)}
+.bf-in{position:relative;z-index:1;padding:34px 28px 28px}
+.bf-cerrar{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:24px;line-height:1;cursor:pointer;transition:.25s}
+.bf-cerrar:hover{background:rgba(255,255,255,.2)}
+.bf-logo{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 30px rgba(47,107,255,.7);animation:bfLatido 2.4s ease-in-out infinite}
+@keyframes bfLatido{50%{box-shadow:0 0 0 3px #fff,0 0 46px rgba(47,107,255,1)}}
+.bf-etq{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9cc2ff;border:1px solid rgba(111,168,255,.35);background:rgba(47,107,255,.12);padding:6px 13px;border-radius:999px}
+.bf-etq i{width:7px;height:7px;border-radius:50%;background:#ff3d5a;box-shadow:0 0 10px #ff3d5a;animation:late 1.2s infinite}
+.bf h2{font-family:var(--f-tit);font-weight:700;line-height:.92;letter-spacing:-.04em;margin:16px 0 6px;font-size:clamp(54px,15vw,78px)}
+.bf h2 span{display:block}
+.bf h2 .b1{color:#fff;text-shadow:0 0 30px rgba(255,255,255,.25)}
+.bf h2 .b2{background:linear-gradient(90deg,#4d84ff,#9cc2ff,#2f6bff,#9cc2ff,#4d84ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bfBrillo 3s linear infinite}
+@keyframes bfBrillo{to{background-position:-200% 0}}
+.bf-sello{position:absolute;top:22px;left:18px;z-index:2;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;transform:rotate(-14deg);
+  background:#ff3d5a;color:#fff;font-family:var(--f-tit);font-weight:700;font-size:13px;line-height:1.05;box-shadow:0 10px 24px -8px rgba(255,61,90,.8);animation:bfSello 3s ease-in-out infinite}
+.bf-sello b{display:block;font-size:22px}
+@keyframes bfSello{50%{transform:rotate(-8deg) scale(1.06)}}
+.bf p{margin:12px auto 0;max-width:330px;color:#c9d6f2;font-size:16.5px;line-height:1.5}
+.bf p b{color:#fff}
+.bf-lista{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:18px 0 22px}
+.bf-lista span{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#dbe7ff}
+.bf-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 20px;border-radius:16px;font-weight:800;font-size:16px;color:#fff!important;background:linear-gradient(135deg,#1f5cff,#4d84ff);box-shadow:0 16px 34px -14px rgba(31,92,255,.95);position:relative;overflow:hidden;transition:transform .2s}
+.bf-btn:hover{transform:translateY(-2px)}
+.bf-btn svg{width:20px;height:20px}
+.bf-btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:brillo 2.6s 1s ease-in-out infinite}
+.bf-luego{margin-top:12px;background:none;border:0;color:#8a97b5;font-family:var(--f-mono);font-size:12.5px;cursor:pointer}
+.bf-luego:hover{color:#fff}
+/* confeti azul */
+.bf-chispa{position:absolute;top:-10px;width:6px;height:12px;border-radius:2px;z-index:0;opacity:.45;animation:bfCae linear infinite}
+@keyframes bfCae{to{transform:translateY(720px) rotate(540deg)}}
+@media (max-width:420px){.bf-in{padding:30px 20px 22px}.bf-sello{width:64px;height:64px;font-size:11px;top:16px;left:12px}.bf-sello b{font-size:18px}.bf p{font-size:15.5px}}
+
+/* botón flotante "OFERTA" (queda visible si cierran la ventana) */
+.bf-flot{position:fixed;left:18px;bottom:22px;z-index:61;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;border:0;cursor:pointer;color:#fff;font-family:var(--f-txt);
+  background:linear-gradient(135deg,#0a0f22,#05070d);box-shadow:0 0 0 2px #2f6bff,0 14px 30px -10px rgba(31,92,255,.9);
+  opacity:0;transform:translateY(30px) scale(.8);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.25,1.3)}
+.bf-flot.ver{opacity:1;transform:none;pointer-events:auto;animation:bfFlotPulso 1.6s ease-in-out infinite}
+.bf-flot:hover{transform:translateY(-3px)}
+.bf-flot-ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ff3d5a;font-family:var(--f-tit);font-weight:700;font-size:19px;box-shadow:0 0 14px rgba(255,61,90,.8)}
+.bf-flot-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
+.bf-flot-txt small{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#9cc2ff}
+.bf-flot-txt b{font-family:var(--f-tit);font-size:17px;letter-spacing:.06em;animation:bfParpadeo 1s steps(1) infinite}
+@keyframes bfParpadeo{50%{color:#4d84ff;text-shadow:0 0 12px rgba(77,132,255,.9)}}
+@keyframes bfFlotPulso{0%,100%{box-shadow:0 0 0 2px #2f6bff,0 0 0 0 rgba(47,107,255,.6),0 14px 30px -10px rgba(31,92,255,.9)}50%{box-shadow:0 0 0 2px #9cc2ff,0 0 0 12px rgba(47,107,255,0),0 14px 30px -10px rgba(31,92,255,.9)}}
+html.k-abierto .bf-flot{opacity:0;pointer-events:none}
+@media (max-width:760px){.bf-flot{left:14px;bottom:18px;padding:6px 13px 6px 6px}.bf-flot-ico{width:34px;height:34px;font-size:17px}.bf-flot-txt b{font-size:15px}}
+
+/* al cerrarse (o a los 8 s sin tocarla) la ventana se encoge hacia el botón OFERTA */
+.bf-capa.minimiza .bf{transform-origin:0 100%;transform:translate(calc(-50vw + 90px),calc(50vh - 60px)) scale(.12)!important;opacity:0!important;transition:transform .6s cubic-bezier(.6,0,.4,1),opacity .55s .1s}
+
+/* botón "APROVECHA OFERTA" centrado abajo, siempre visible y parpadeando */
+.bf-flot{left:50%;bottom:20px;transform:translate(-50%,30px) scale(.8)}
+.bf-flot.ver{transform:translate(-50%,0)}
+.bf-flot:hover{transform:translate(-50%,-3px)}
+.bf-flot-txt b{font-size:15px;letter-spacing:.04em;white-space:nowrap}
+.bf-capa.minimiza .bf{transform-origin:50% 100%;transform:translateY(calc(50vh - 40px)) scale(.12)!important}
+@media (max-width:760px){.bf-flot{bottom:18px}.bf-flot-txt b{font-size:13.5px}}
+@media (max-width:360px){.bf-flot-txt small{display:none}}
+
+/* ===== transición de entrada de la ventana ===== */
+.bf-capa{transition:opacity .5s,backdrop-filter .5s}
+.bf-capa .bf{transform:perspective(900px) translateY(60px) rotateX(18deg) scale(.6);opacity:0;filter:blur(6px);
+  transition:transform .85s cubic-bezier(.2,1.1,.3,1.05),opacity .45s,filter .6s}
+.bf-capa.ver .bf{transform:none;opacity:1;filter:none}
+/* destello que cruza la tarjeta al aparecer */
+.bf-in::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(156,194,255,.35),transparent);transform:skewX(-18deg)}
+.bf-capa.ver .bf-in::after{animation:bfDestello 1.1s .55s ease-out}
+@keyframes bfDestello{to{left:140%}}
+/* los elementos entran uno tras otro */
+.bf-capa .bf-logo,.bf-capa .bf-etq,.bf-capa .bf h2 span,.bf-capa .bf p,.bf-capa .bf-lista,.bf-capa .bf-btn,.bf-capa .bf-sello{opacity:0}
+.bf-capa.ver .bf-logo{animation:bfLogoEntra .8s .25s cubic-bezier(.2,1.3,.3,1) forwards,bfLatido 2.4s 1.1s ease-in-out infinite}
+@keyframes bfLogoEntra{from{opacity:0;transform:scale(.2) rotate(-180deg)}to{opacity:1;transform:none}}
+.bf-capa.ver .bf-etq{animation:bfSube .5s .45s ease-out forwards}
+.bf-capa.ver .bf h2 .b1{animation:bfIzq .6s .55s cubic-bezier(.2,1.2,.3,1) forwards}
+.bf-capa.ver .bf h2 .b2{animation:bfDer .6s .68s cubic-bezier(.2,1.2,.3,1) forwards,bfBrillo 3s 1.3s linear infinite}
+.bf-capa.ver .bf p{animation:bfSube .5s .85s ease-out forwards}
+.bf-capa.ver .bf-lista{animation:bfSube .5s .98s ease-out forwards}
+.bf-capa.ver .bf-btn{animation:bfBoton .6s 1.1s cubic-bezier(.2,1.4,.3,1) forwards}
+.bf-capa.ver .bf-sello{animation:bfSelloEntra .6s 1.25s cubic-bezier(.2,1.5,.3,1) forwards,bfSello 3s 1.9s ease-in-out infinite}
+@keyframes bfSube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes bfIzq{from{opacity:0;transform:translateX(-60px) skewX(10deg)}to{opacity:1;transform:none}}
+@keyframes bfDer{from{opacity:0;transform:translateX(60px) skewX(-10deg)}to{opacity:1;transform:none}}
+@keyframes bfBoton{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes bfSelloEntra{from{opacity:0;transform:rotate(-60deg) scale(0)}to{opacity:1;transform:rotate(-14deg)}}
+@media (prefers-reduced-motion:reduce){.bf-capa .bf{transition:opacity .3s}}
