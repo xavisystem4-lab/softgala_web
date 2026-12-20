@@ -273,3 +273,8 @@ html:has(.menu.abierto) .hamburguesa{color:var(--tinta);border-color:var(--line2
   .kioscos .k-etq span{font-size:8.5px;gap:4px}
   .k-etq span::before{width:5px;height:5px}
 }
+
+/* Botón de correo en la sección de contacto */
+.cta .btn-correo{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+.cta .btn-correo:hover{color:var(--azul);background:#fff;border-color:#fff;transform:translateY(-2px)}
+@media (max-width:560px){.cta .acciones .btn{width:100%;justify-content:center}}
