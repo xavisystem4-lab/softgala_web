@@ -100,14 +100,22 @@
       ]
     },
     {
-      nombre: 'Beast Mode Gimnasio', tipo: 'Sistema de administración de gimnasio', cliente: 'Beast Mode Gimnasio',
+      nombre: 'Beast Mode Gimnasio', sitio: 'conoce/beast-mode.html', tipo: 'Sistema de administración de gimnasio', cliente: 'Beast Mode Gimnasio · Mexicali',
       f: ['web', 'pos', 'hardware'],
-      desc: 'Sistema web para la operación diaria del gimnasio: socios con foto y credencial QR, cobro de membresías, kiosco de acceso en la entrada, punto de venta con inventario, caja con cortes y correos automáticos.',
-      puntos: ['Kiosco QR que registra entrada y salida', 'Cobro en pesos y dólares', 'Avisos de vencimiento y cumpleaños por correo', 'Reportes exportables y tablero de indicadores'],
+      desc: 'Sistema web para la operación diaria del gimnasio: socios con foto y credencial QR, cobro de membresías, Registro de Asistencia en la entrada con lector QR, punto de venta con inventario, caja con cortes por turno y correos automáticos. La recepción trabaja en un iPad y la entrada en una PC con lector QR.',
+      puntos: ['Registro de Asistencia con credencial QR: entrada y salida automáticas', 'Cobro de membresías: día, semana, mes y estudiante', 'Punto de venta con inventario, costos y existencias', 'Corte de caja por turno, con dólares aparte', 'Avisos de vencimiento, cumpleaños y recibos por correo', 'Roles, permisos, turnos y bitácora'],
       tec: ['React', 'TypeScript', 'Supabase', 'Netlify'],
       vistas: [
-        img('gym-logo.webp', 'Logotipo de Beast Mode Gimnasio', true, '#0b0b0d'),
-        mk(`<div class="mk-duo">${win('', lado('BEAST MODE', ['Tablero', 'Socios', 'Caja', 'Acceso', 'Reportes']) + main(cab('Tablero de hoy') + kpis([['Socios activos', '312'], ['Entradas hoy', '148'], ['Por vencer', '17']]) + barras(12)), 'beastmode-gimnasio.netlify.app')}<div class="mk-kiosco" style="width:120px;max-height:230px">${main(`<div class="mk-h" style="text-align:center">Registro de asistencia</div><div class="mk-scan" style="display:grid;place-items:center;border-radius:8px">${qr(11)}</div>${pill('ENTRADA · Juan R.')}`)}</div></div>`, '#e5322d', '#ff7a6e')
+        img('pf-bm-inicio.webp', 'Inicio de Beast Mode con indicadores, caja y vencimientos'),
+        img('pf-bm-asistencia.webp', 'Registro de Asistencia en la entrada con credencial QR'),
+        img('pf-bm-socios.webp', 'Lista de socios con número BM y estado de membresía'),
+        img('pf-bm-credencial.webp', 'Credencial del socio con foto y código QR'),
+        img('pf-bm-membresia.webp', 'Cobro de membresía con los planes del gimnasio'),
+        img('pf-bm-pos.webp', 'Punto de venta de la tienda del gimnasio'),
+        img('pf-bm-inventario.webp', 'Inventario con costo, precio y existencias'),
+        img('pf-bm-corte.webp', 'Corte de caja por turno'),
+        img('pf-bm-correos.webp', 'Correos automáticos a los socios'),
+        img('pf-bm-acceso.webp', 'Pantalla real de acceso al sistema de Beast Mode')
       ]
     }
   );

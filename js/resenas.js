@@ -53,10 +53,12 @@
       ['Se arma el pedido', 'Desde el almacén se prepara el pedido de cada sucursal.'],
       ['Se envía a la sucursal', 'La sucursal ve el pedido y confirma lo que recibió.']]},
     'Beast Mode Gimnasio': {id: 'beast-mode', pasos: [
-      ['Alta del socio', 'Se registra con foto y se le genera su credencial con QR.'],
-      ['Acceso en la entrada', 'El kiosco lee el QR y registra entrada y salida, validando la membresía.'],
-      ['Cobro y punto de venta', 'Membresías y productos en pesos o dólares, con inventario y cortes de caja.'],
-      ['Avisos automáticos', 'Correos de vencimiento y cumpleaños, y un tablero con los indicadores del día.']]},
+      ['Alta del socio', 'Se registra con foto y se le genera su credencial con código QR.', 'pf-bm-credencial.webp'],
+      ['Cobro de la membresía', 'Día, semana, mes o estudiante, en efectivo, tarjeta, transferencia o dólares, con recibo por correo.', 'pf-bm-membresia.webp'],
+      ['Entrada con la credencial', 'En la PC de la entrada el socio pasa su QR: el primer escaneo es entrada y el siguiente salida.', 'pf-bm-asistencia.webp'],
+      ['Tienda e inventario', 'Suplementos y bebidas se venden en el punto de venta y descuentan su existencia.', 'pf-bm-pos.webp'],
+      ['Corte de caja', 'Al cerrar el turno sale el corte con cada forma de pago, dólares aparte y movimientos de efectivo.', 'pf-bm-corte.webp'],
+      ['Avisos automáticos', 'Correos de vencimiento, cumpleaños y recibos, y un inicio con los indicadores del día.', 'pf-bm-correos.webp']]},
     'Mapa Virtual Plaza La Cachanilla': {id: 'plaza-cachanilla', enlace: 'plaza-cachanilla.html'},
     'Directorio 3D Plaza Sendero': {id: 'plaza-sendero', enlace: 'plaza-sendero.html', pasos: [
       ['Busca la tienda', 'En el kiosco táctil, por nombre o por categoría.'],
