@@ -4,7 +4,7 @@
 
   window.SG_PROYECTOS.push(
     {
-      nombre: 'SYS-BAR', tipo: 'Punto de venta para bares en tablet', cliente: 'Producto SoftGala · MicheLove Drinks',
+      nombre: 'SYS-BAR', sitio: 'conoce/sys-bar.html', tipo: 'Punto de venta para bares en tablet', cliente: 'Producto SoftGala · MicheLove Drinks',
       novedad: true,
       f: ['pos', 'android', 'web'],
       desc: 'Punto de venta para bares que corre en una tablet Android y además funciona como servidor local para las apps de los meseros. Controla el inventario de bebidas, imprime en térmicas Bluetooth y sincroniza todo con un ERP en la nube, con alertas antifraude y cortes de caja por correo.',
@@ -19,7 +19,7 @@
       ]
     },
     {
-      nombre: 'SoftGala Check Campo', tipo: 'Checador en la nube para obras', cliente: 'Producto SoftGala · Constructora',
+      nombre: 'SoftGala Check Campo', sitio: 'conoce/check-campo.html', tipo: 'Checador en la nube para obras', cliente: 'Producto SoftGala · Constructora',
       novedad: true,
       f: ['android', 'web', 'hardware'],
       desc: 'Control de asistencia para empresas con personal en oficina y en obras que cambian de lugar. Cada obra tiene una tablet donde los trabajadores checan con su rostro o con su huella, y la empresa consulta entradas, salidas y retardos en un ERP en la nube.',
@@ -32,7 +32,7 @@
       ]
     },
     {
-      nombre: 'SoftGala Track', tipo: 'Ubicación de flotillas y personal de campo', cliente: 'Producto SoftGala · SaaS',
+      nombre: 'SoftGala Track', sitio: 'conoce/softgala-track.html', tipo: 'Ubicación de flotillas y personal de campo', cliente: 'Producto SoftGala · SaaS',
       novedad: true,
       f: ['android', 'web'],
       desc: 'Plataforma para que las empresas vean en un mapa dónde están sus teléfonos de flotilla y su personal de campo. Cada cliente tiene su propio panel con usuario y contraseña, y la app de Android envía la ubicación de forma continua y protegida con PIN.',
@@ -46,7 +46,7 @@
       ]
     },
     {
-      nombre: 'Chongqing Malatang', tipo: 'Punto de venta con báscula para restaurante', cliente: 'Chongqing Malatang · Mexicali',
+      nombre: 'Chongqing Malatang', sitio: 'conoce/chongqing.html', tipo: 'Punto de venta con báscula para restaurante', cliente: 'Chongqing Malatang · Mexicali',
       f: ['pos', 'escritorio', 'android', 'hardware'],
       desc: 'Punto de venta para un restaurante oriental donde el cliente arma su bowl y se cobra por peso. La báscula se conecta por USB, el importe se carga a la mesa con un ticket por bowl, y los meseros toman órdenes desde su propia app Android. Opera en el restaurante desde su apertura.',
       puntos: ['Cobro de bowls por peso con báscula conectada por USB', 'Ticket individual por bowl cargado a la mesa', 'Comandero Android para meseros con los colores del restaurante', 'ERP en la nube para consultar ventas'],
@@ -59,7 +59,7 @@
       ]
     },
     {
-      nombre: 'SoftGala Hoteles', tipo: 'ERP para cadenas de hoteles', cliente: 'Producto SoftGala',
+      nombre: 'SoftGala Hoteles', sitio: 'conoce/softgala-hoteles.html', tipo: 'ERP para cadenas de hoteles', cliente: 'Producto SoftGala',
       f: ['escritorio', 'pos'],
       desc: 'Sistema de escritorio para administrar uno o varios hoteles desde una nube central: habitaciones, reservaciones, huéspedes y caja. El punto de venta sigue cobrando aunque se caiga la red interna, y el turno de caja maneja el tipo de cambio del dólar.',
       puntos: ['Varios hoteles y países en una sola nube', 'Punto de venta que sigue cobrando sin red', 'Turno de caja con fondo y tipo de cambio', 'Modo día y modo noche', 'Instalador .exe y actualización con un botón'],
@@ -71,7 +71,7 @@
       ]
     },
     {
-      nombre: 'SoftGala Market', tipo: 'Punto de venta para abarrotes y comercios', cliente: 'Producto SoftGala',
+      nombre: 'SoftGala Market', sitio: 'conoce/softgala-market.html', tipo: 'Punto de venta para abarrotes y comercios', cliente: 'Producto SoftGala',
       f: ['pos', 'escritorio'],
       desc: 'Punto de venta para tiendas de abarrotes, mercados y comercios minoristas, hecho a partir del sistema de Farmacia del Sol. Cobra con código de barras, controla inventario y proveedores, y puede importar los respaldos de eleventa con productos e inventario tal como estaban.',
       puntos: ['Cobro rápido con lector de código de barras', 'Inventario, proveedores y cortes de caja', 'Importa respaldos de eleventa', 'Licencia por equipo con Licencias SoftGala'],
@@ -83,7 +83,7 @@
       ]
     },
     {
-      nombre: 'Menú Golden Ramen', tipo: 'Menú digital, revista y pantallas', cliente: 'Golden Ramen · Mexicali',
+      nombre: 'Menú Golden Ramen', sitio: 'conoce/golden-ramen.html', tipo: 'Menú digital, revista y pantallas', cliente: 'Golden Ramen · Mexicali',
       f: ['web', 'hardware'],
       desc: 'Menú completo para un restaurante de sushi y ramen con dos sucursales: menú impreso, revista digital que se hojea desde el QR de cada mesa y menú animado en las TVs del restaurante, administrado con SoftGala Viewer.',
       puntos: ['Revista digital con efecto de hojear, desde el QR de la mesa', 'Menú impreso rediseñado', 'Menú animado para las TVs del restaurante', 'Las dos sucursales en un solo menú'],
@@ -95,7 +95,7 @@
       ]
     },
     {
-      nombre: 'Administración Miches y Drinks', tipo: 'Sistema administrativo centralizado', cliente: 'Miches del Barrio y MicheLove Drinks',
+      nombre: 'Administración Miches y Drinks', sitio: 'conoce/miches-y-drinks.html', tipo: 'Sistema administrativo centralizado', cliente: 'Miches del Barrio y MicheLove Drinks',
       novedad: true,
       f: ['web'],
       desc: 'Sistema que junta en un solo lugar las ventas, cortes, ingresos y egresos de dos negocios que usan puntos de venta distintos: SoftGala Centinela y SYS-BAR. Lee la información sin modificar los puntos de venta.',
@@ -108,7 +108,7 @@
       ]
     },
     {
-      nombre: 'SoftGala Finanzas', tipo: 'Ingresos, egresos y cotizaciones', cliente: 'Sistema interno de SoftGala',
+      nombre: 'SoftGala Finanzas', sitio: 'conoce/softgala-finanzas.html', tipo: 'Ingresos, egresos y cotizaciones', cliente: 'Sistema interno de SoftGala',
       f: ['escritorio', 'web'],
       desc: 'App de escritorio con la que SoftGala lleva sus ingresos, egresos con comprobante, aportaciones de socios, agenda de citas y cotizaciones con formato de propuesta económica. Tiene un panel web para consultar y capturar desde cualquier lugar.',
       puntos: ['Ingresos y egresos con comprobante', 'Cotizaciones en formato de propuesta económica', 'Agenda de citas', 'Módulo de inversión de socios', 'Modo oscuro y acceso con usuario y contraseña'],
@@ -121,7 +121,7 @@
       ]
     },
     {
-      nombre: 'SoftGala DevConsole', tipo: 'Entorno de desarrollo con IA y soporte remoto', cliente: 'Herramienta interna de SoftGala',
+      nombre: 'SoftGala DevConsole', sitio: 'conoce/softgala-devconsole.html', tipo: 'Entorno de desarrollo con IA y soporte remoto', cliente: 'Herramienta interna de SoftGala',
       f: ['escritorio'],
       desc: 'App de Windows con aspecto de editor de código para trabajar proyectos con inteligencia artificial: muestra el código a un lado y la vista previa en vivo. Incluye SoftGala Asistente, un programa de soporte remoto para atender los equipos de los clientes.',
       puntos: ['Código y vista previa lado a lado', 'Conexión con Claude, Gemini y ChatGPT', 'Soporte remoto a equipos de clientes', 'Instalador y actualización con un botón'],

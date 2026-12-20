@@ -34,7 +34,7 @@
         <div class="acciones">
           <a class="btn btn-p wa" data-msg="${msg}" href="#">Quiero un sistema así</a>
           ${pasos.length ? '<a class="btn btn-s" href="#como-funciona">Cómo funciona ↓</a>' : ''}
-          ${p.sitio ? `<a class="btn btn-s" href="${p.sitio}" target="_blank" rel="noopener">Conocer más en su sitio ↗</a>` : ''}
+          ${p.sitio ? `<a class="btn btn-s" href="${p.sitio}" target="_blank" rel="noopener">¿De qué se trata? ↗</a>` : ''}
         </div>
       </div>
       <div class="pr-gal">
