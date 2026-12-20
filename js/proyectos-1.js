@@ -20,13 +20,14 @@
       nombre: 'UNIO', sitio: 'conoce/unio.html', tipo: 'Punto de venta con mapa de mesas en 3D', cliente: 'Club deportivo con canchas, bar y terraza',
       novedad: true,
       f: ['pos', 'web'],
-      desc: 'Punto de venta de un club deportivo donde la pantalla principal es el mapa del club en 3D: canchas, Dodge Ball, Sillones, Kiosko, Zona VIP, Bar y la Terraza en el segundo piso. Se toca una cancha o una mesa para abrir su cuenta y tomar el pedido. Lleva también renta de canchas, cocina, insumos con recetas, inventarios, membresías y cortes de caja.',
-      puntos: ['Mapa de mesas en 3D interactivo: girar, acercar y tocar', 'Bar y Terraza con cada mesa, booth, banco y sillón', 'Renta de canchas y venta rápida', 'Insumos con recetas, conteos de inventario y reportes en PDF o Excel', 'Membresías, editor de ticket y modo claro u oscuro', 'Instalable como app (PWA)'],
+      desc: 'Punto de venta de un club deportivo donde la pantalla principal es el mapa del club en 3D: canchas, Dodge Ball, Sillones, Kiosko, Zona VIP, Bar y la Terraza en el segundo piso. Se toca una cancha o una mesa para abrir su cuenta y tomar el pedido. Lleva también renta de canchas, cocina, insumos con recetas, inventarios, membresías y cortes de caja. Los clientes pueden pedir solos escaneando el código QR de su mesa, y la alerta llega al mesero y al bartender.',
+      puntos: ['Mapa de mesas en 3D interactivo: girar, acercar y tocar', 'Pedidos por código QR desde la mesa, con alerta al mesero y al bartender', 'Bar y Terraza con cada mesa, booth, banco y sillón', 'Renta de canchas y venta rápida', 'Insumos con recetas, conteos de inventario y reportes en PDF o Excel', 'Membresías, editor de ticket y modo claro u oscuro', 'Instalable como app (PWA)'],
       tec: ['Web', 'Three.js', 'PWA', 'JavaScript'],
       vistas: [
         img('pf-unio-3d-club.webp', 'Mapa 3D del club en UNIO con canchas, Dodge Ball y Zona VIP'),
         img('pf-unio-3d-bar.webp', 'Mapa 3D del Bar en UNIO'),
         img('pf-unio-3d-terraza.webp', 'Mapa 3D de la Terraza en UNIO'),
+        img('pf-unio-qr.webp', 'Pedido por código QR: el cliente pide y avisa al mesero y al bartender'),
         img('unio-mapa.webp', 'Mapa de mesas 2D del bar en UNIO')
       ]
     },

@@ -16,7 +16,8 @@
       ['El club en 3D', 'La pantalla principal es el mapa del club en 3D, con cada cancha, mesa y sillón en su lugar y su color de estado.', 'pf-unio-3d-club.webp'],
       ['Entra al Bar', 'Al tocar "Bar" la cámara entra y se ven mesas, booths, bancos y la barra, cada uno con su cuenta.', 'pf-unio-3d-bar.webp'],
       ['Sube a la Terraza', 'La Terraza está en el segundo piso, arriba de la Zona VIP, con sus mesas T1 a T5 y 20 sillones.', 'pf-unio-3d-terraza.webp'],
-      ['Toca y toma el pedido', 'Al tocar una mesa se abre su cuenta, la orden llega a cocina y cada receta descuenta sus insumos.', 'unio-mapa.webp']]},
+      ['Toca y toma el pedido', 'Al tocar una mesa se abre su cuenta, la orden llega a cocina y cada receta descuenta sus insumos.', 'unio-mapa.webp'],
+      ['O el cliente pide por QR', 'El cliente escanea el código QR de su mesa, pide desde su celular y la alerta le llega al mesero y al bartender.', 'pf-unio-qr.webp']]},
     'Farmacia del Sol': {id: 'farmacia-del-sol', pasos: [
       ['Se abre el turno', 'Cada cajera captura su fondo de caja y el tipo de cambio del dólar del día.', 'farmacia-turno.webp'],
       ['Se escanea y se cobra', 'Se busca por código, nombre o principio activo, y se cobra en pesos o dólares.', 'farmacia-venta.webp'],
