@@ -100,3 +100,19 @@ body.vp-abierto{overflow:hidden}
 @keyframes vpF{from{opacity:0}}
 @keyframes vpE{from{opacity:0;transform:translateY(24px) scale(.97)}}
 @media (max-width:640px){.vp{padding:0}.vp-caja{width:100vw;height:100dvh;border-radius:0}.vp-btn{padding:7px 9px;font-size:12px}#vp-abrir{display:none}.vp-barra{padding-left:14px}}
+
+/* Detrás de SoftGala v2: texto centrado y más visible */
+.detras .tarjeta{grid-template-columns:auto minmax(0,1fr);gap:44px;padding:40px 48px;background:linear-gradient(135deg,#ffffff 0%,#f4f8ff 60%,#eaf1ff 100%)}
+.detras img.foto{width:190px}
+.detras .det-texto{text-align:center;display:flex;flex-direction:column;align-items:center}
+.detras h2{font-size:clamp(28px,3.6vw,42px);margin:10px 0 4px;color:#0b1530;letter-spacing:-.01em}
+.detras .det-rol{margin:0 0 14px!important;font:700 clamp(15px,1.6vw,18px) var(--f-mono,monospace);color:#1f5cff!important;letter-spacing:.02em}
+.detras .det-desc{color:#25304d!important;font-size:clamp(16px,1.5vw,18.5px);line-height:1.65;max-width:760px!important;margin:0 auto 6px!important}
+.detras .det-desc b{color:#0b1530}
+.detras .det-cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(640px,100%);margin:18px auto 4px}
+.detras .det-cifras div{background:#fff;border:1px solid #d9e4ff;border-radius:14px;padding:12px 10px;box-shadow:0 10px 24px -18px rgba(31,92,255,.6)}
+.detras .det-cifras b{display:block;font:800 26px 'Space Grotesk',sans-serif;color:#1f5cff;line-height:1.1}
+.detras .det-cifras span{display:block;font-size:12.5px;color:#4a5677;margin-top:3px;line-height:1.3}
+.detras .chips{justify-content:center;margin-top:16px}
+@media(max-width:900px){.detras .tarjeta{grid-template-columns:1fr;justify-items:center;padding:30px 20px;gap:22px}.detras img.foto{width:160px}}
+@media(max-width:520px){.detras .det-cifras{grid-template-columns:1fr;width:100%}}
