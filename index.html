@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="css/portafolio-mini.css?v=1">
 <link rel="stylesheet" href="css/novedades.css?v=1">
 <link rel="stylesheet" href="css/punto-venta.css?v=2">
-<link rel="stylesheet" href="css/rediseno.css?v=1">
+<link rel="stylesheet" href="css/rediseno.css?v=2">
 </head>
 <body>
 <div id="intro" aria-label="Presentación de SoftGala">
@@ -87,7 +87,7 @@
         <a class="btn btn-s" href="#portafolio">Ver portafolio →</a>
       </div>
       <div class="dev-cifras">
-        <div><b>16+</b><span>proyectos desarrollados</span></div>
+        <div><b>30+</b><span>proyectos desarrollados</span></div>
         <div><b>3</b><span>plataformas: Windows, Android y Web</span></div>
         <div><b>24/7</b><span>sistemas trabajando con clientes</span></div>
       </div>
@@ -451,8 +451,9 @@
         <div class="chips"><span>C# · .NET 8</span><span>Kotlin</span><span>React</span><span>SQL Server</span><span>Supabase</span><span>ZKTeco</span></div>
       </div>
       <div class="acc">
-        <a class="btn btn-p" href="javier/">Ver su portafolio →</a>
-        <a class="btn btn-s" href="javier/CV_Francisco_Javier_Alva_Galaviz_2026.pdf">Descargar CV</a>
+        <a class="btn btn-p" href="javier/" data-vista="portafolio">Ver su portafolio →</a>
+        <a class="btn btn-s" href="javier/CV_Francisco_Javier_Alva_Galaviz_2026.pdf" data-vista="cv">Ver CV</a>
+        <a class="acc-link" href="javier/CV_Francisco_Javier_Alva_Galaviz_2026.pdf" download>Descargar CV (PDF) ↓</a>
       </div>
     </div>
   </div>
@@ -507,12 +508,29 @@
 <script src="js/proyectos-2.js?v=6"></script>
 <script src="js/proyectos-3.js?v=2"></script>
 <script src="js/proyectos-4.js?v=1"></script>
-<script src="js/resenas.js?v=3"></script>
+<script src="js/proyectos-5.js?v=1"></script>
+<script src="js/resenas.js?v=4"></script>
 <script src="js/sitio.js?v=18"></script>
 <script src="js/intro.js?v=11"></script>
 <script src="js/kiosco.js?v=20"></script>
 <script src="js/intro-sonido.js?v=13"></script>
 <script src="js/promo.js?v=8"></script>
-<script src="js/rediseno.js?v=1"></script>
+
+<!-- Vista previa en ventana grande (portafolio y CV) -->
+<div class="vp" id="vp" role="dialog" aria-modal="true" aria-labelledby="vp-titulo" hidden>
+  <div class="vp-fondo" data-cerrar></div>
+  <div class="vp-caja">
+    <div class="vp-barra">
+      <b id="vp-titulo">Vista previa</b>
+      <div class="vp-acc">
+        <a class="vp-btn" id="vp-descargar" href="#" download hidden>Descargar PDF</a>
+        <a class="vp-btn" id="vp-abrir" href="#" target="_blank" rel="noopener">Abrir en pestaña nueva ↗</a>
+        <button class="vp-cerrar" type="button" data-cerrar aria-label="Cerrar vista previa">✕</button>
+      </div>
+    </div>
+    <div class="vp-cuerpo" id="vp-cuerpo"></div>
+  </div>
+</div>
+<script src="js/rediseno.js?v=2"></script>
 </body>
 </html>

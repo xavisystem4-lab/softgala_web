@@ -106,15 +106,65 @@
       ['Conecta tu TV', 'Instalas la app en la Smart TV o en una cajita Android y la vinculas con un código de 6 letras.'],
       ['Toca y elige', 'En el panel tocas la pantalla y eliges foto, video, producto con precio, texto o carrusel.'],
       ['Aparece al instante', 'En segundos se ve en tus pantallas, todas cambiando juntas al mismo tiempo.']]},
+    'SYS-BAR': {id: 'sys-bar', pasos: [
+      ['La tablet es la caja', 'El POS corre en una tablet Android y además funciona como servidor para los meseros.'],
+      ['El mesero toma la orden', 'Desde su app manda la orden a la barra; cancelar o reimprimir pide el PIN del supervisor.'],
+      ['Se imprime y se cobra', 'Tickets en térmica Bluetooth y el inventario de bebidas se descuenta solo.'],
+      ['El dueño lo ve en la nube', 'El ERP muestra ventas de cada sucursal, alertas antifraude y el corte de caja por correo.']]},
+    'SoftGala Track': {id: 'softgala-track', pasos: [
+      ['Se instala la app', 'En cada teléfono de la flotilla se instala la app y se protege con PIN.'],
+      ['Envía su ubicación', 'La app manda la ubicación de forma continua al servidor.'],
+      ['La empresa lo ve en el mapa', 'Cada cliente entra a su panel con usuario y contraseña y ve sus unidades en tiempo real.']]},
+    'Chongqing Malatang': {id: 'chongqing', pasos: [
+      ['El cliente arma su bowl', 'Elige sus ingredientes y lleva el bowl a la caja.'],
+      ['Se pesa en la báscula', 'La báscula USB manda el peso al sistema y se calcula el importe.'],
+      ['Se carga a la mesa', 'Cada bowl sale con su ticket y se suma a la cuenta de la mesa.'],
+      ['Meseros y nube', 'Los meseros toman bebidas y extras desde su app y las ventas se consultan en el ERP.']]},
+    'SoftGala Hoteles': {id: 'softgala-hoteles', pasos: [
+      ['Se instala en cada hotel', 'Con su instalador .exe, conectado a una nube central.'],
+      ['Recepción y reservas', 'Habitaciones, reservaciones y huéspedes desde un solo tablero.'],
+      ['Caja y punto de venta', 'Cobra en pesos o dólares y sigue funcionando aunque se caiga la red.'],
+      ['La cadena en un lugar', 'La dirección ve todos los hoteles juntos desde la nube.']]},
+    'SoftGala Market': {id: 'softgala-market', pasos: [
+      ['Se importan los productos', 'Desde un respaldo de eleventa o capturándolos.'],
+      ['Se cobra con el lector', 'Se escanea, se cobra y se imprime el ticket.'],
+      ['Inventario y proveedores', 'Las existencias se descuentan solas y se registran las compras.'],
+      ['Corte de caja', 'Al cerrar el turno se genera el corte y los reportes.']]},
+    'Frenos y Suspensiones Los Olivos': {id: 'frenos-los-olivos', pasos: [
+      ['Llega el vehículo', 'Se registra desde la app Android de recepción.'],
+      ['Se cotiza', 'El sistema arma la cotización en PDF para el cliente.'],
+      ['Orden de trabajo', 'El mecánico trabaja y se da seguimiento a cada orden.'],
+      ['Se cobra', 'Punto de venta, inventario de refacciones, caja y reportes.']]},
+    'SoftGala Kiosco': {id: 'softgala-kiosco', pasos: [
+      ['El cliente toca la pantalla', 'Ve el menú con fotos grandes y elige sus platillos.'],
+      ['Arma su pedido', 'Agrega extras y ve su carrito al momento.'],
+      ['Paga y recoge', 'Paga, recibe su ticket y el pedido llega a cocina.']]},
+    'Menú Golden Ramen': {id: 'golden-ramen', pasos: [
+      ['El cliente escanea el QR', 'Cada mesa tiene un QR que abre la revista digital del menú.'],
+      ['Hojea el menú', 'Ramen, sushi, bentos y bebidas, con fotos y las dos sucursales.'],
+      ['Las TVs muestran el menú', 'Las pantallas del restaurante pasan el menú animado y se cambian desde el celular.']]},
+    'Administración Miches y Drinks': {id: 'miches-y-drinks', pasos: [
+      ['Lee los puntos de venta', 'Se conecta con permisos de solo consulta a Centinela y a SYS-BAR.'],
+      ['Junta la información', 'Ventas, cortes, ingresos y egresos de los dos negocios en un solo lugar.'],
+      ['El dueño decide', 'Ve el resumen de la semana y de cada sucursal.']]},
+    'SoftGala Finanzas': {id: 'softgala-finanzas', pasos: [
+      ['Se registra cada movimiento', 'Ingresos y egresos con su comprobante.'],
+      ['Se cotiza', 'Las propuestas económicas salen con el formato de SoftGala.'],
+      ['Agenda y socios', 'Citas del día y aportaciones de los socios.'],
+      ['Se consulta en la web', 'El panel web muestra todo desde cualquier lugar.']]},
+    'SoftGala DevConsole': {id: 'softgala-devconsole', pasos: [
+      ['Se abre el proyecto', 'El código queda a un lado y la vista previa en vivo al otro.'],
+      ['La IA ayuda', 'Se trabaja con Claude, Gemini o ChatGPT desde la misma ventana.'],
+      ['Soporte a clientes', 'Con SoftGala Asistente se atiende el equipo del cliente a distancia.']]},
     'Plataforma Multiagente': {id: 'multiagente', pasos: [
       ['Se conecta el proyecto', 'Un repositorio de GitHub y los modelos de IA que se quieran usar.'],
       ['Se arma el equipo', 'Agentes con rol, instrucciones y límites; un coordinador reparte el trabajo.'],
       ['Proponen y se revisan', 'Cada agente propone, revisa a los demás y trabaja en su rama dentro de un entorno aislado.'],
       ['Tú apruebas', 'Se revisan los cambios, se aprueban o se revierten, desde Windows o Android.']]}
   };
-  const orden = ['softgala-centinela', 'softgala-viewer', 'hangar-421', 'softgala-pos', 'farmacia-del-sol', 'unio', 'enlace-movil', 'comandero-movil', 'sg-bd',
+  const orden = ['softgala-centinela', 'softgala-viewer', 'sys-bar', 'softgala-track', 'hangar-421', 'chongqing', 'softgala-pos', 'farmacia-del-sol', 'softgala-market', 'softgala-hoteles', 'unio', 'miches-y-drinks', 'golden-ramen', 'frenos-los-olivos', 'softgala-kiosco', 'enlace-movil', 'comandero-movil', 'sg-bd',
     'softgala-check', 'reloj-checador', 'almacen-susushi', 'beast-mode', 'plaza-sendero', 'plaza-cachanilla',
-    'michoacana', 'curall', 'preparatoria', 'soclinic', 'codigos-reyna', 'softgala-design', 'licencias', 'multiagente'];
+    'michoacana', 'curall', 'preparatoria', 'soclinic', 'codigos-reyna', 'softgala-design', 'licencias', 'softgala-finanzas', 'softgala-devconsole', 'multiagente'];
   const P = window.SG_PROYECTOS;
   P.forEach(p => {
     const r = R[p.nombre] || {};

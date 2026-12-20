@@ -103,3 +103,35 @@
   const go = () => html.classList.contains('con-intro') && !html.classList.contains('listo') ? setTimeout(go, 200) : escribir(actual);
   go();
 })();
+
+/* Vista previa en ventana grande: portafolio de Javier y su CV */
+(function(){
+  const vp = document.getElementById('vp'); if (!vp) return;
+  const cuerpo = document.getElementById('vp-cuerpo'), titulo = document.getElementById('vp-titulo');
+  const abrir = document.getElementById('vp-abrir'), descargar = document.getElementById('vp-descargar');
+  let previo = null;
+  const VISTAS = {
+    portafolio: {t: 'Portafolio · Francisco Javier Alva Galaviz', html: u => `<iframe src="${u}" title="Portafolio de Francisco Javier Alva Galaviz"></iframe>`},
+    cv: {t: 'CV · Francisco Javier Alva Galaviz', pdf: true, html: () => `<div class="vp-paginas">
+      <img src="javier/img/cv-pagina-1.webp" alt="CV de Francisco Javier Alva Galaviz, página 1">
+      <img src="javier/img/cv-pagina-2.webp" alt="CV de Francisco Javier Alva Galaviz, página 2" loading="lazy"></div>`}
+  };
+  function mostrar(tipo, url){
+    const v = VISTAS[tipo]; if (!v) return;
+    previo = document.activeElement;
+    titulo.textContent = v.t; cuerpo.innerHTML = v.html(url);
+    abrir.href = url; descargar.hidden = !v.pdf; if (v.pdf) descargar.href = url;
+    vp.hidden = false; document.body.classList.add('vp-abierto');
+    vp.querySelector('.vp-cerrar').focus();
+  }
+  function cerrar(){
+    vp.hidden = true; cuerpo.innerHTML = ''; document.body.classList.remove('vp-abierto');
+    if (previo) previo.focus();
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-vista]');
+    if (a){ e.preventDefault(); mostrar(a.dataset.vista, a.getAttribute('href')); return; }
+    if (e.target.closest('[data-cerrar]')) cerrar();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !vp.hidden) cerrar(); });
+})();
