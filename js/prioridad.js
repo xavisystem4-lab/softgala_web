@@ -11,7 +11,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Costos",
+   "Control de costos",
    "Sabes cuánto te cuesta preparar cada michelada y cuánto ganas en cada venta.",
    [
     "Costo por receta",
@@ -20,7 +20,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Dinero",
+   "Control de dinero",
    "Cada peso queda registrado: cortes de caja por turno y alertas cuando algo no cuadra.",
    [
     "Corte de caja por turno",
@@ -40,7 +40,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Costos",
+   "Control de costos",
    "Conoce el costo de cada bebida y alimento para saber cuánto ganas en cada taza.",
    [
     "Costo por producto",
@@ -49,7 +49,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Dinero",
+   "Control de dinero",
    "Cortes por turno con efectivo, tarjeta y pedidos de DiDi separados, consultables desde la nube.",
    [
     "Corte de caja por turno",
@@ -69,7 +69,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Costos",
+   "Control de costos",
    "El precio por cada 100 g se calcula solo, y sabes cuánto te cuesta lo que se sirve.",
    [
     "Precio por gramo exacto",
@@ -78,7 +78,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Dinero",
+   "Control de dinero",
    "Cada bowl se cobra por lo que pesa, sin redondeos a ojo, y el corte de caja cuadra.",
    [
     "Cobro exacto por peso",
@@ -98,7 +98,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Costos",
+   "Control de costos",
    "Costo y precio de venta de cada medicamento, y cambios de precio solo con autorización.",
    [
     "Costo y precio por producto",
@@ -107,7 +107,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Dinero",
+   "Control de dinero",
    "Cada cajera abre y cierra su turno; el cobro en pesos o dólares queda cuadrado en el corte.",
    [
     "Corte por caja y turno",
@@ -127,7 +127,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Costos",
+   "Control de costos",
    "Costo, precio y ganancia de cada producto para que sepas qué te deja más.",
    [
     "Costo y precio de venta",
@@ -136,7 +136,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Dinero",
+   "Control de dinero",
    "Corte de caja al cerrar, con lo que debe haber en el cajón y lo que realmente hay.",
    [
     "Corte de caja",
@@ -156,7 +156,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Costos",
+   "Control de costos",
    "Sabes cuánto te cuesta cada platillo y bebida según sus insumos.",
    [
     "Costo por receta",
@@ -165,7 +165,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Dinero",
+   "Control de dinero",
    "Rentas de canchas, cuentas de mesas, pedidos por QR y membresías en un solo corte.",
    [
     "Corte de caja por turno",
@@ -185,7 +185,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Costos",
+   "Control de costos",
    "Información por hotel para saber cuánto deja cada habitación y cada servicio.",
    [
     "Ingresos por habitación",
@@ -194,7 +194,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Dinero",
+   "Control de dinero",
    "Pagos, anticipos y caja de recepción cuadrados en cada turno.",
    [
     "Caja de recepción por turno",
@@ -214,7 +214,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Costos",
+   "Control de costos",
    "Costo de cada platillo para conocer la ganancia real del menú.",
    [
     "Costo por platillo",
@@ -223,7 +223,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Dinero",
+   "Control de dinero",
    "Cortes de caja en la nube, consultables desde cualquier lugar.",
    [
     "Corte por turno",
@@ -243,7 +243,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Costos",
+   "Control de costos",
    "Al registrarse todo en SoftRestaurant, sus reportes de costos y utilidad quedan completos.",
    [
     "Sin ventas fuera del sistema",
@@ -252,7 +252,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Dinero",
+   "Control de dinero",
    "Ninguna orden se queda sin cobrar: todo lo que se pide queda en la cuenta de la mesa.",
    [
     "Cuentas por mesa",
@@ -272,7 +272,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Costos",
+   "Control de costos",
    "Al no perderse comandas, los costos y la utilidad de SoftRestaurant reflejan la realidad.",
    [
     "Todo pasa por el sistema",
@@ -281,7 +281,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Dinero",
+   "Control de dinero",
    "Cada producto que sale de cocina queda en la cuenta de la mesa para cobrarse.",
    [
     "Cuenta por mesa",
@@ -301,7 +301,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Costos",
+   "Control de costos",
    "Costo y precio de lo que vende el gimnasio para conocer la ganancia.",
    [
     "Costo y precio",
@@ -310,7 +310,7 @@ window.SG_PRIORIDAD = {
    ]
   ],
   [
-   "Dinero",
+   "Control de dinero",
    "Membresías, pagos y ventas de la tienda en la misma caja.",
    [
     "Cobro de membresías",
