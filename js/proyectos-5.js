@@ -22,6 +22,18 @@
       ]
     },
     {
+      nombre: 'SoftGala Check Campo', tipo: 'Checador en la nube para obras', cliente: 'Producto SoftGala · Constructora',
+      novedad: true,
+      f: ['android', 'web', 'hardware'],
+      desc: 'Control de asistencia para empresas con personal en oficina y en obras que cambian de lugar. Cada obra tiene una tablet donde los trabajadores checan con su rostro o con su huella, y la empresa consulta entradas, salidas y retardos en un ERP en la nube.',
+      puntos: ['Registro facial desde la cámara de la tablet', 'Checada con el lector de huella del dispositivo', 'Checadas solo desde la tablet de la obra, para evitar trampas', 'ERP en la nube para consultar asistencia de todas las obras', 'Desarrollado por SoftGala con actualización con un botón'],
+      tec: ['Android', 'Reconocimiento facial', 'Huella digital', 'ERP en la nube'],
+      vistas: [
+        logo('check-campo-logo.webp', 'Ícono de SoftGala Check Campo', 'radial-gradient(circle,#3a2a10,#0b0904 72%)'),
+        mk(`<div class="mk-duo">${tel(cab('Obra Las Palmas', 'Tablet de checada') + `<div class="mk-tile" style="flex:1;min-height:80px">🙂<em>Mira a la cámara</em></div>` + btn('Checar con huella', true) + `<div class="mk-sub" style="text-align:center">Desarrollado por SoftGala</div>`)}${win('SoftGala Check · ERP', main(cab('Asistencia de hoy', '3 obras · oficina') + kpis([['Presentes', '41'], ['Retardos', '3'], ['Faltas', '2']]) + lista([['Juan P. · Obra Las Palmas', pill('07:02')], ['Rosa M. · Oficina', pill('08:15', 'w')], ['Luis G. · Obra Centro', pill('06:58')]])))}</div>`, '#ffb020', '#ff8a5c')
+      ]
+    },
+    {
       nombre: 'SoftGala Track', tipo: 'Ubicación de flotillas y personal de campo', cliente: 'Producto SoftGala · SaaS',
       novedad: true,
       f: ['android', 'web'],

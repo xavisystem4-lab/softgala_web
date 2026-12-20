@@ -111,6 +111,11 @@
       ['El mesero toma la orden', 'Desde su app manda la orden a la barra; cancelar o reimprimir pide el PIN del supervisor.'],
       ['Se imprime y se cobra', 'Tickets en térmica Bluetooth y el inventario de bebidas se descuenta solo.'],
       ['El dueño lo ve en la nube', 'El ERP muestra ventas de cada sucursal, alertas antifraude y el corte de caja por correo.']]},
+    'SoftGala Check Campo': {id: 'check-campo', pasos: [
+      ['Se registra al trabajador', 'Desde la tablet de la obra se guarda su rostro y su huella.'],
+      ['Checa en la obra', 'Al llegar y al salir pone su cara frente a la cámara o su dedo en el lector.'],
+      ['Sube a la nube', 'Cada checada se guarda con fecha, hora y obra.'],
+      ['La empresa consulta', 'En el ERP se ven entradas, salidas, retardos y faltas de todas las obras.']]},
     'SoftGala Track': {id: 'softgala-track', pasos: [
       ['Se instala la app', 'En cada teléfono de la flotilla se instala la app y se protege con PIN.'],
       ['Envía su ubicación', 'La app manda la ubicación de forma continua al servidor.'],
@@ -163,7 +168,7 @@
       ['Tú apruebas', 'Se revisan los cambios, se aprueban o se revierten, desde Windows o Android.']]}
   };
   const orden = ['softgala-centinela', 'softgala-viewer', 'sys-bar', 'softgala-track', 'hangar-421', 'chongqing', 'softgala-pos', 'farmacia-del-sol', 'softgala-market', 'softgala-hoteles', 'unio', 'miches-y-drinks', 'golden-ramen', 'frenos-los-olivos', 'softgala-kiosco', 'enlace-movil', 'comandero-movil', 'sg-bd',
-    'softgala-check', 'reloj-checador', 'almacen-susushi', 'beast-mode', 'plaza-sendero', 'plaza-cachanilla',
+    'softgala-check', 'check-campo', 'reloj-checador', 'almacen-susushi', 'beast-mode', 'plaza-sendero', 'plaza-cachanilla',
     'michoacana', 'curall', 'preparatoria', 'soclinic', 'codigos-reyna', 'softgala-design', 'licencias', 'softgala-finanzas', 'softgala-devconsole', 'multiagente'];
   const P = window.SG_PROYECTOS;
   P.forEach(p => {
