@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNIO · Mapa de mesas en 3D (demostración) | SoftGala</title>
+<meta name="description" content="Demostración interactiva del mapa de mesas en 3D del punto de venta UNIO: club con canchas, Dodge Ball, Zona VIP, Bar y Terraza en el segundo piso.">
+<link rel="icon" href="../../assets/portafolio/unio-logo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#070b14;color:#e8eefc;font-family:'Public Sans',system-ui,sans-serif}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(7,11,20,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.top img{width:34px;height:34px;border-radius:9px}.top b{font-family:Lexend;font-size:16px}.top small{display:block;font-size:11.5px;color:#9fb0d0}
+.vistas{margin-left:auto;display:flex;gap:6px}
+.vistas button{font:700 13px Lexend;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#e8eefc;cursor:pointer}
+.vistas button.on{background:#FF7900;border-color:#FF7900;color:#fff}
+.top a.v{font:700 12.5px Lexend;color:#fff;text-decoration:none;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.1)}
+#mesas3d-host{position:fixed;left:0;right:0;top:56px;bottom:44px}
+.pie{position:fixed;left:0;right:0;bottom:0;height:44px;z-index:20;display:flex;align-items:center;justify-content:center;gap:16px;font-size:12.5px;color:#9fb0d0;background:rgba(7,11,20,.85)}
+.pie i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.aviso{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:30;background:#fff;color:#0b1530;font-weight:700;font-size:14px;padding:11px 18px;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.4);opacity:0;transition:opacity .25s;pointer-events:none;max-width:92vw;text-align:center}
+.cargando{position:fixed;inset:56px 0 44px;display:grid;place-items:center;color:#9fb0d0;z-index:1}
+@media(max-width:640px){.top small{display:none}.vistas button{padding:7px 9px;font-size:12px}.top a.v{display:none}.pie{font-size:11px;gap:10px}}
+</style></head><body>
+<div class="top"><img src="../../assets/portafolio/unio-logo.webp" alt=""><div><b>UNIO · Mapa de mesas 3D</b><small>Demostración interactiva · Desarrollado por SoftGala</small></div>
+<div class="vistas"><button data-v="club" class="on">Club</button><button data-v="bar">Bar</button><button data-v="terraza">Terraza</button></div>
+<a class="v" href="../../proyecto?p=unio">← Volver</a></div>
+<div class="cargando" id="cargando">Cargando el mapa 3D…</div>
+<div id="mesas3d-host"></div>
+<div class="pie"><span><i style="background:#2F9E63"></i>Libre</span><span><i style="background:#D64545"></i>Ocupada</span><span><i style="background:#0E7C86"></i>Cuenta pedida</span><span>Arrastra para girar · rueda o pellizco para acercar</span></div>
+<div class="aviso" id="aviso"></div>
+<script src="mesas3d.js?v=45"></script>
+<script>
+(function(){
+const GREEN='#2F9E63',RED='#D64545',BLUE='#0E7C86',PURPLE='#7C5CBF';
+const COLOR={libre:GREEN,ocupada:RED,pendiente:RED,cuenta:BLUE,reservada:PURPLE};
+const TXT={libre:'Libre',ocupada:'Ocupada',pendiente:'Pendiente',cuenta:'Cuenta pedida',reservada:'Reservada'};
+const NOMBRES=['Familia Ruiz','Carlos M.','Equipo Halcones','Ana y amigos','Liga Jueves','Roberto G.','Cumpleaños Sofi','Los Pumas'];
+let ni=0;const nom=()=>NOMBRES[(ni++)%NOMBRES.length];
+const aviso=document.getElementById('aviso');let tA;
+function avisa(t){aviso.textContent=t;aviso.style.opacity='1';clearTimeout(tA);tA=setTimeout(()=>aviso.style.opacity='0',2200);}
+const abrir=(n,st)=>()=>avisa(n+' · '+(st==='libre'?'se abre la cuenta y se toma el pedido':'se abre su cuenta para agregar productos'));
+const COURT=[[45.385,1.165],[45.385,20.445],[45.385,50.53],[45.385,73.623],[72.538,1.165],[72.538,20.445],[72.538,50.53],[72.538,73.623]];
+const pct=(l,t,w,h)=>[l*13,t*9.44,(l+w)*13,(t+h)*9.44];
+const BAR_SPOTS = [["16","Bar",4,"Mesa","rect",195,454,501,722],["15","Bar",4,"Mesa","rect",543,454,849,722],["14","Bar",4,"Mesa","rect",921,454,1227,722],["13","Bar",4,"Mesa","rect",1297,454,1603,722],["12","Bar",4,"Mesa","rect",1671,454,1977,722],["11","Bar",4,"Mesa","rect",2041,454,2347,722],["26","Bar",4,"Mesa","round",250,158,446,287],["25","Bar",4,"Mesa","round",600,158,796,287],["24","Bar",4,"Mesa","round",970,154,1166,283],["23","Bar",4,"Mesa","round",1360,154,1556,283],["22","Bar",4,"Mesa","round",1726,148,1922,277],["21","Bar",4,"Mesa","round",2100,154,2296,283],["Barra 1","Barra",6,"","rect",156,1176,488,1486],["Barra 2","Barra",6,"","rect",728,1176,1602,1486],["Mesa Real 2","Bar",4,"","rect",1858,1090,2200,1474],["Mesa Real 1","Bar",4,"","rect",2266,1090,2612,1474],["B1","Barra",1,"Banco","stool",756,1040,852,1136],["B2","Barra",1,"Banco","stool",894,1040,990,1136],["B3","Barra",1,"Banco","stool",1032,1040,1128,1136],["B4","Barra",1,"Banco","stool",1168,1040,1264,1136],["B5","Barra",1,"Banco","stool",1308,1040,1404,1136],["B6","Barra",1,"Banco","stool",1446,1040,1542,1136]];
+const TERR_SPOTS=[['T5',943,218,1040,313],['T4',1319,224,1414,319],['T3',757,593,864,706],['T2',1126,581,1233,694],['T1',1501,575,1607,687]];
+const TERR_SOFAS=[[1,826,193,903,371,3],[2,1097,193,1172,371,3],[3,1188,193,1263,371,3],[4,1459,193,1534,371,3],[5,964,373,1049,457,1],[6,1325,373,1410,457,1],[7,678,503,893,561,3],[8,977,549,1034,688,3],[9,1328,547,1385,688,3],[10,1678,378,1735,518,3],[11,1678,522,1735,662,3],[12,1678,666,1735,808,3],[13,977,690,1034,808,2],[14,1328,690,1385,808,2],[15,686,752,826,810,3],[16,831,752,971,810,3],[17,1037,752,1177,810,3],[18,1181,752,1321,810,3],[19,1389,752,1529,810,3],[20,1534,752,1674,810,3]];
+let semilla=7;const azar=()=>{semilla=(semilla*9301+49297)%233280;return semilla/233280;};
+const estado=()=>{const r=azar();return r<.55?'libre':r<.85?'ocupada':'cuenta';};
+function items(){
+ const it=[];
+ COURT.forEach((p,i)=>{const st=azar()<.6?'ocupada':'libre';const [x1,y1,x2,y2]=pct(p[0],p[1],18.769,17.055);
+  it.push({key:'c'+i,group:'club',kind:'court',x1,y1,x2,y2,status:st,color:st==='libre'?GREEN:RED,label:'Cancha '+(i+1),sub:st==='libre'?'Libre':'En juego',title:'Cancha '+(i+1),onClick:abrir('Cancha '+(i+1),st)});});
+ {const [x1,y1,x2,y2]=pct(3.538,27.966,31.077,17.585);it.push({key:'dodge',group:'club',kind:'dodge',x1,y1,x2,y2,status:'ocupada',color:RED,label:'Dodge Ball',sub:'En juego',big:true,title:'Dodge Ball',onClick:abrir('Dodge Ball','ocupada')});}
+ [['Sillones','sillones',46.54,38.88,15.77,11.65],['Kiosko','kiosko',64.92,36.86,6.85,14.30]].forEach(([n,k,l,t,w,h])=>{const st=k==='kiosko'?'libre':'ocupada';const [x1,y1,x2,y2]=pct(l,t,w,h);
+  it.push({key:'m'+n,group:'club',kind:k,x1,y1,x2,y2,status:st,color:st==='libre'?GREEN:RED,label:n,sub:st==='libre'?'Libre':'Ocupada · '+nom(),title:n,onClick:abrir(n,st)});});
+ it.push({key:'vip',group:'club',kind:'vip',x1:440,y1:862,x2:546,y2:936,status:'ocupada',color:RED,label:'Zona VIP',sub:'Ocupada · '+nom(),big:true,title:'Zona VIP',onClick:abrir('Zona VIP','ocupada')});
+ const seen={};const bar=[];
+ BAR_SPOTS.forEach(([raw,zone,seats,kind,shape,x1,y1,x2,y2],idx)=>{let label=raw;if(zone==='Bar'&&kind==='Mesa'){seen[raw]=(seen[raw]||0)+1;if(seen[raw]>1)label=raw+'-'+seen[raw];}
+  const st=estado();const k3=shape==='stool'?'stool':shape==='round'?'umbrella':zone==='Barra'?'counter':/^Mesa Real/.test(label)?'hightop':'booth';
+  const nice=shape==='stool'?'Banco '+label.replace(/^B/,''):(kind?kind+' ':'')+label;bar.push(st);
+  it.push({key:'b'+idx,group:'bar',kind:k3,x1,y1,x2,y2,status:st,color:COLOR[st],label:nice,sub:st!=='libre'?TXT[st]+' · '+nom():'',title:nice+' · '+TXT[st],onClick:abrir(nice,st)});});
+ const barBusy=bar.filter(s=>s!=='libre').length;
+ it.push({key:'zona-bar',group:'club',kind:'zone-bar',x1:41,y1:538,x2:447,y2:672,status:'zona',color:'#FF7900',label:'Bar ›',sub:barBusy+' cuentas abiertas',title:'Entrar al Bar',big:true,onClick:()=>ver('bar')});
+ const defs=[...TERR_SPOTS.map(([label,x1,y1,x2,y2])=>({label,x1,y1,x2,y2,kind:'mesa'})),...TERR_SOFAS.map(([n,x1,y1,x2,y2])=>({label:'Sillón '+n,x1,y1,x2,y2,kind:'sillon'}))];
+ const tst=defs.map(()=>azar()<.35?'ocupada':'libre');
+ it.push({key:'zona-terraza',group:'club',kind:'zone-terraza',x1:420,y1:690,x2:540,y2:860,status:'zona',color:'#2F9E63',label:'Terraza ›',sub:tst.filter(s=>s!=='libre').length+' cuentas abiertas',title:'Entrar a la Terraza',big:true,
+  mini:{bx1:647,by1:138,bx2:1763,by2:852,spots:defs.map((d,i)=>({kind:d.kind==='sillon'?'sofa':'ttable',x1:d.x1,y1:d.y1,x2:d.x2,y2:d.y2,busy:tst[i]!=='libre'}))},onClick:()=>ver('terraza')});
+ defs.forEach((d,i)=>{const st=tst[i];const nice=d.kind==='sillon'?d.label:'Mesa '+d.label;
+  it.push({key:'t'+i,group:'terraza',kind:d.kind==='sillon'?'sofa':'ttable',x1:d.x1,y1:d.y1,x2:d.x2,y2:d.y2,status:st,color:st==='libre'?GREEN:RED,label:d.kind==='sillon'?d.label.replace('Sillón ','S'):d.label,sub:st!=='libre'?nom():'',title:nice,onClick:abrir(nice,st)});});
+ return it;}
+const ITEMS=items();
+let vista=(new URLSearchParams(location.search).get('v'))||'club';
+function ver(v){vista=v;document.querySelectorAll('.vistas button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ window.UnioMesas3D.update({visible:true,view:v,dark:true,items:ITEMS,onFail:()=>{document.getElementById('cargando').textContent='Tu navegador no puede mostrar el mapa 3D.';}});}
+document.querySelectorAll('.vistas button').forEach(b=>b.addEventListener('click',()=>ver(b.dataset.v)));
+if(!window.UnioMesas3D||!window.UnioMesas3D.supported()){document.getElementById('cargando').textContent='Tu navegador no puede mostrar el mapa 3D.';}else{ver(vista);setTimeout(()=>document.getElementById('cargando').style.display='none',2500);}
+})();
+</script></body></html>

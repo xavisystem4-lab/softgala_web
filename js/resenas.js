@@ -3,26 +3,25 @@
 (function(){
   const R = {
     'Hangar 421': {id: 'hangar-421', pasos: [
-      ['Se instala el POS', 'La caja de Windows se instala en minutos y queda lista para vender, con el catálogo y el nombre de cada sucursal.'],
-      ['El mesero toma la orden', 'Desde la app Android elige la mesa, agrega productos y notas, y la envía.'],
-      ['Cocina la recibe al instante', 'La pantalla de cocina muestra cada comanda en tiempo real y marca cuando está lista.'],
-      ['Se cobra y se reporta', 'La caja cobra, imprime el ticket y todo sube al panel en la nube; si se va el internet, sigue operando y sincroniza después.']]},
+      ['Se cobra en la caja', 'La tablet cobra en efectivo o tarjeta, recibe los pedidos de DiDi y sigue vendiendo aunque se caiga el internet.', 'pf-hg-pos.webp'],
+      ['El mesero toma la orden', 'Desde la app Android elige la mesa, agrega productos con notas y la envía.', 'pf-hg-meseros.webp'],
+      ['Cocina la recibe al instante', 'La pantalla de cocina y barra muestra cada comanda en tiempo real y marca cuando está lista.', 'pf-hg-cocina.webp'],
+      ['El ERP y The Hang', 'Ventas, cortes y sucursales en la nube; el asistente con IA responde tus preguntas y manda reportes por correo.', 'pf-hg-erp.webp']]},
     'Soft Gala POS Restaurantes': {id: 'softgala-pos', pasos: [
       ['Cada quien entra con su cuenta', 'Ya sea mesero, cocina, caja o administrador, el sistema muestra solo las pantallas de su función.'],
       ['Se asignan mesas y se toma el pedido', 'Al abrir turno se asignan mesas a cada mesero; desde el mapa abre la mesa y captura la orden.'],
       ['Cocina trabaja en la pantalla KDS', 'Las órdenes llegan solas a la pantalla de cocina, junto con los pedidos de Uber Eats, Rappi y DiDi.'],
       ['Cobro, inventario y reportes', 'Al cobrar se descuenta el inventario por almacén y el dashboard muestra ventas, ocupación y platillos más vendidos.']]},
     'UNIO': {id: 'unio', pasos: [
-      ['El croquis es la pantalla principal', 'Se ve el club tal como es: canchas, bar y barra, con cada mesa en su lugar.'],
-      ['Clic en la mesa para abrir la cuenta', 'Se agregan productos en segundos y la mesa cambia de color según su estado.'],
-      ['Ticket a la medida', 'El formato del ticket se ajusta desde un editor y se imprime al cobrar.'],
-      ['Se instala como app', 'Funciona en el navegador o instalada como aplicación, en modo claro u oscuro.']]},
+      ['El club en 3D', 'La pantalla principal es el mapa del club en 3D, con cada cancha, mesa y sillón en su lugar y su color de estado.', 'pf-unio-3d-club.webp'],
+      ['Entra al Bar', 'Al tocar "Bar" la cámara entra y se ven mesas, booths, bancos y la barra, cada uno con su cuenta.', 'pf-unio-3d-bar.webp'],
+      ['Sube a la Terraza', 'La Terraza está en el segundo piso, arriba de la Zona VIP, con sus mesas T1 a T5 y 20 sillones.', 'pf-unio-3d-terraza.webp'],
+      ['Toca y toma el pedido', 'Al tocar una mesa se abre su cuenta, la orden llega a cocina y cada receta descuenta sus insumos.', 'unio-mapa.webp']]},
     'Farmacia del Sol': {id: 'farmacia-del-sol', pasos: [
-      ['Servidor y cajas', 'Al instalar se elige qué equipo es el servidor; las demás cajas lo encuentran solas en la red local.'],
-      ['Se abre el turno', 'El cajero captura el fondo de caja y el tipo de cambio del dólar del día.'],
-      ['Se escanea y se cobra', 'Se busca por código de barras, nombre o principio activo; el sistema avisa de lotes por caducar y cobra en pesos o dólares.'],
-      ['Autorizaciones con PIN', 'Descuentos o cambios de precio piden el PIN de un supervisor y quedan en la bitácora con usuario y equipo.'],
-      ['Ticket y cajón', 'Imprime directo en la térmica, abre el cajón y la venta se refleja en inventario y reportes.']]},
+      ['Se abre el turno', 'Cada cajera captura su fondo de caja y el tipo de cambio del dólar del día.', 'farmacia-turno.webp'],
+      ['Se escanea y se cobra', 'Se busca por código, nombre o principio activo, y se cobra en pesos o dólares.', 'farmacia-venta.webp'],
+      ['Lotes y caducidades', 'El inventario va por zona y lote; avisa lo que está por caducar y bloquea lo caducado.', 'pf-fs-caducidades.webp'],
+      ['Cajas en red y bitácora', 'Las cajas se enlazan al servidor por la red local y cada autorización con PIN queda registrada.', 'pf-fs-red.webp']]},
     'Enlace Móvil SoftGala': {id: 'enlace-movil', pasos: [
       ['Se instala en la PC del restaurante', 'Detecta SoftRestaurant 11 y su base de datos de forma automática.'],
       ['Los celulares se enlazan', 'Los meseros se conectan por el Wi-Fi del restaurante; el panel muestra cada teléfono conectado.'],

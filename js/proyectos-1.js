@@ -3,30 +3,31 @@
   const {win, tel, lado, main, cab, tiles, lista, pill, btn, barras, kpis, ticket, qr, huella, mk, img} = window.SG_MK;
   window.SG_PROYECTOS.push(
     {
-      nombre: 'Hangar 421', tipo: 'Punto de venta multisucursal', cliente: 'Hangar 421 Café',
-      f: ['pos', 'escritorio', 'android', 'web'],
-      desc: 'Plataforma de punto de venta para cafetería que sigue operando aunque se caiga el internet: POS táctil en Windows, app Android para meseros, pantalla de cocina en tiempo real y panel administrativo en la nube.',
-      puntos: ['POS para Windows que se instala y funciona de inmediato', 'Comandas del mesero a cocina al instante', 'Cada sucursal con su propio nombre y catálogo', 'Actualizaciones automáticas desde el sistema'],
-      tec: ['Windows', 'Android', 'NestJS', 'PostgreSQL'],
+      nombre: 'Hangar 421', sitio: 'conoce/hangar-421.html', tipo: 'Punto de venta multisucursal para cafetería', cliente: 'Hangar 421 Café · Mexicali',
+      f: ['pos', 'android', 'web'],
+      desc: 'Plataforma de punto de venta para cafetería que sigue operando aunque se caiga el internet: POS en tablet que recibe también los pedidos de DiDi, app Android para meseros, pantalla de cocina en tiempo real y un ERP en la nube con The Hang, un asistente con inteligencia artificial. Cada sucursal tiene su nombre y catálogo.',
+      puntos: ['POS en tablet que sigue vendiendo sin internet', 'Pedidos de DiDi en la misma tablet', 'Comandas del mesero a cocina al instante', 'ERP multisucursal con asistente de IA "The Hang"', 'Correos automáticos y actualización con un botón'],
+      tec: ['Android', 'NestJS', 'PostgreSQL', 'Railway'],
       vistas: [
-        img('hangar-logo.webp', 'Logotipo de Hangar 421', true, 'radial-gradient(circle,#1b2a44,#0b1222 72%)'),
-        mk(win('POS Hangar 421 · Sucursal Benito Juárez',
-          lado('HANGAR', ['Venta', 'Mesas', 'Cocina', 'Caja', 'Reportes']) +
-          main(cab('Bebidas calientes', 'Mesa 7 · 3 comensales') + tiles([['Americano','$45'],['Latte','$60'],['Capuchino','$62'],['Moka','$68'],['Chai','$65'],['Frappé','$75'],['Croissant','$48'],['Bagel','$55'],['Panini','$95']], 3, 'c')) +
-          `<div style="padding:9px 9px 9px 0;display:flex">${ticket([['2 Latte','$120'],['1 Panini','$95'],['1 Croissant','$48']], '$263')}</div>`
-        ), '#e8a33d', '#ffc56b'),
-        img('hangar-comandero.webp', 'Ícono de la app de meseros de Hangar 421', true, 'radial-gradient(circle,#2d3a3a,#0b1222 72%)')
+        img('pf-hg-pos.webp', 'Punto de venta de Hangar 421 con la cuenta de una mesa'),
+        img('pf-hg-meseros.webp', 'App de meseros de Hangar 421 con el mapa de mesas'),
+        img('pf-hg-cocina.webp', 'Pantalla de cocina y barra de Hangar 421 con comandas en tiempo real'),
+        img('pf-hg-erp.webp', 'ERP de Hangar 421 con el asistente de IA The Hang'),
+        img('pf-hg-acceso.webp', 'Pantalla de acceso real del ERP de Hangar 421')
       ]
     },
     {
-      nombre: 'UNIO', tipo: 'Punto de venta con mapa de mesas', cliente: 'Club con canchas y bar',
+      nombre: 'UNIO', sitio: 'conoce/unio.html', tipo: 'Punto de venta con mapa de mesas en 3D', cliente: 'Club deportivo con canchas, bar y terraza',
+      novedad: true,
       f: ['pos', 'web'],
-      desc: 'Punto de venta donde la pantalla principal es el croquis real del club: canchas, bar y barra. Se da clic en una mesa para abrir su cuenta y tomar el pedido en segundos.',
-      puntos: ['Mapa de mesas del bar y de las canchas', 'Modo claro y modo oscuro', 'Editor de formato de ticket', 'Instalable como app (PWA)'],
-      tec: ['Web', 'PWA', 'JavaScript'],
+      desc: 'Punto de venta de un club deportivo donde la pantalla principal es el mapa del club en 3D: canchas, Dodge Ball, Sillones, Kiosko, Zona VIP, Bar y la Terraza en el segundo piso. Se toca una cancha o una mesa para abrir su cuenta y tomar el pedido. Lleva también renta de canchas, cocina, insumos con recetas, inventarios, membresías y cortes de caja.',
+      puntos: ['Mapa de mesas en 3D interactivo: girar, acercar y tocar', 'Bar y Terraza con cada mesa, booth, banco y sillón', 'Renta de canchas y venta rápida', 'Insumos con recetas, conteos de inventario y reportes en PDF o Excel', 'Membresías, editor de ticket y modo claro u oscuro', 'Instalable como app (PWA)'],
+      tec: ['Web', 'Three.js', 'PWA', 'JavaScript'],
       vistas: [
-        img('unio-mapa.webp', 'Mapa de mesas del bar en UNIO'),
-        img('unio-logo.webp', 'Logotipo de UNIO', true, 'radial-gradient(circle,#1d2c52,#070b16 70%)')
+        img('pf-unio-3d-club.webp', 'Mapa 3D del club en UNIO con canchas, Dodge Ball y Zona VIP'),
+        img('pf-unio-3d-bar.webp', 'Mapa 3D del Bar en UNIO'),
+        img('pf-unio-3d-terraza.webp', 'Mapa 3D de la Terraza en UNIO'),
+        img('unio-mapa.webp', 'Mapa de mesas 2D del bar en UNIO')
       ]
     },
     {

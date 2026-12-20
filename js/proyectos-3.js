@@ -3,13 +3,15 @@
   const {win, tel, lado, main, cab, tiles, lista, pill, btn, barras, kpis, mk, img, IMG} = window.SG_MK;
   window.SG_PROYECTOS.push(
     {
-      nombre: 'Farmacia del Sol', tipo: 'Punto de venta para farmacia', cliente: 'Farmacia del Sol',
+      nombre: 'Farmacia del Sol', sitio: 'conoce/farmacia-del-sol.html', tipo: 'Punto de venta para farmacia', cliente: 'Farmacia del Sol',
       f: ['pos', 'escritorio', 'hardware'],
       desc: 'Punto de venta para Windows hecho para farmacia que cobra en pesos o dólares, controla lotes y caducidades, y enlaza varias cajas por la red local con un equipo que funciona como servidor. Los permisos se revisan en el servidor y cada acción queda registrada.',
-      puntos: ['Cobro en MXN y USD con tipo de cambio por turno', 'Inventario por zona y lote, con alertas y bloqueo de caducados', 'Varias cajas enlazadas a un servidor en la red local', 'Descuentos y cambios de precio con PIN de supervisor', 'Impresión directa en térmica y apertura de cajón'],
+      puntos: ['Cobro en MXN y USD con tipo de cambio por turno', 'Inventario por zona y lote, con alertas y bloqueo de caducados', 'Varias cajas enlazadas a un servidor en la red local', 'Descuentos y cambios de precio con PIN de supervisor', 'Impresión directa en térmica y apertura de cajón', 'Importa respaldos de eleventa'],
       tec: ['C# · .NET 8', 'ASP.NET Core', 'SQLite / PostgreSQL', 'WebView2'],
       vistas: [
         img('farmacia-venta.webp', 'Pantalla de venta del punto de venta Farmacia del Sol'),
+        img('pf-fs-caducidades.webp', 'Lotes y caducidades en Farmacia del Sol'),
+        img('pf-fs-red.webp', 'Cajas en red y bitácora de autorizaciones'),
         img('farmacia-turno.webp', 'Apertura de turno con fondo de caja y tipo de cambio'),
         img('farmacia-acceso.webp', 'Pantalla de acceso de Farmacia del Sol')
       ]
