@@ -56,15 +56,16 @@
       ]
     },
     {
-      nombre: 'CurAll Medical & Mobile Group', tipo: 'Sitio web y plataforma para grupo médico', cliente: 'CurAll · Montclair, California',
+      nombre: 'CurAll Medical & Mobile Group', sitio: 'conoce/curall.html', tipo: 'Sitio web y plataforma para grupo médico', cliente: 'CurAll · Montclair, California',
       f: ['web'],
       desc: 'Sitio web bilingüe para un grupo médico que da consultas a domicilio y por videollamada, con formulario para solicitar la primera visita. Se complementa con una plataforma interna con acceso protegido para el equipo de CurAll.',
       puntos: ['Español e inglés con un botón, y modo claro u oscuro', 'Servicios, cobertura de seguros y datos de contacto', 'Formulario para solicitar visita con seguro y servicio de interés', 'Botón para llamar directo desde el celular', 'Plataforma interna con acceso por correo y contraseña'],
       tec: ['Firebase Hosting', 'Firestore', 'Firebase Auth'],
       vistas: [
-        img('curall-sitio.webp', 'Página principal del sitio de CurAll'),
-        img('curall-servicios.webp', 'Sección de servicios del sitio de CurAll'),
-        img('curall-acceso.webp', 'Acceso a la plataforma interna de CurAll')
+        img('pf-curall-sitio.webp', 'Atención médica directo a su hogar'),
+        img('pf-curall-servicios.webp', 'Atención integral, sin salir de casa'),
+        img('pf-curall-acceso.webp', 'Plataforma interna protegida'),
+        img('pf-cu-solicitudes.webp', 'Cada solicitud, con su seguimiento')
       ]
     }
   );

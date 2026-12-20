@@ -3,15 +3,17 @@
   const {win, tel, lado, main, cab, tiles, lista, pill, btn, barras, kpis, qr, huella, cb, mk, img, IMG} = window.SG_MK;
   window.SG_PROYECTOS.push(
     {
-      nombre: 'Sistema Escolar Preparatoria', tipo: 'Gestión escolar y exámenes en línea', cliente: 'Preparatoria abierta',
+      nombre: 'Sistema Escolar Preparatoria', sitio: 'conoce/preparatoria.html', tipo: 'Gestión escolar y exámenes en línea', cliente: 'Preparatoria abierta',
       f: ['web'],
       desc: 'Plataforma web para una preparatoria: control escolar y expedientes de alumnos, exámenes en línea con supervisión antifraude en tiempo real y administración de pagos, adeudos y certificados.',
       puntos: ['Exámenes con códigos de acceso y calificación automática', 'Supervisión en vivo de los alumnos durante el examen', 'Carga masiva de alumnos y preguntas desde Excel, Word o PDF', 'Pagos, adeudos, corte de caja y 7 roles con permisos'],
       tec: ['Next.js', 'TypeScript', 'Supabase', 'Netlify'],
       vistas: [
-        img('prepa-login.webp', 'Pantalla de acceso del sistema escolar'),
-        img('prepa-laptop.webp', 'Sistema escolar de la preparatoria en laptop'),
-        img('prepa-logo.webp', 'Logotipo del sistema de certificación educativa', true, 'radial-gradient(circle,#5a1f2a,#0b0b12 72%)')
+        img('pf-pr-examen.webp', 'El alumno presenta en línea'),
+        img('pf-pr-supervision.webp', 'Todos los alumnos, en vivo'),
+        img('pf-pr-alumnos.webp', 'Expedientes y avance de cada alumno'),
+        img('pf-pr-pagos.webp', 'Pagos, adeudos y corte de caja'),
+        img('prepa-login.webp', 'Pantalla real de acceso')
       ]
     },
     {
@@ -40,15 +42,16 @@
       ]
     },
     {
-      nombre: 'La Michoacana Río Presidio', tipo: 'Sitio web, panel del negocio y póster NFC', cliente: 'Paletería y Nevería La Michoacana',
+      nombre: 'La Michoacana Río Presidio', sitio: 'conoce/michoacana.html', tipo: 'Sitio web, panel del negocio y póster NFC', cliente: 'Paletería y Nevería La Michoacana',
       f: ['web', 'hardware'],
       desc: 'Sitio web animado para celular y computadora con el menú completo de la paletería, horario y ubicación. Incluye un panel del negocio con usuario y contraseña donde el dueño edita productos, precios, fotos y promociones sin depender de nadie, y un póster con NFC y QR en el local que abre el menú al instante.',
       puntos: ['Menú por categorías (postres, botanas, bebidas) con vista 3D de productos', 'Panel del negocio para editar menú, fotos y promociones', 'Botones para calificar en Google y llegar con Google Maps', 'Póster impreso con NFC y QR: el cliente acerca su celular y ve el menú'],
       tec: ['Web', 'Firebase', 'NFC'],
       vistas: [
-        img('michoacana-sitio.webp', 'Página principal del sitio de La Michoacana'),
-        img('michoacana-menu.webp', 'Menú en línea de La Michoacana'),
-        img('michoacana-celular.webp', 'Póster NFC y sitio en celular de La Michoacana')
+        img('pf-michoacana-sitio.webp', 'La tradición de Michoacán en el celular'),
+        img('pf-michoacana-menu.webp', 'Elige tu antojo'),
+        img('pf-michoacana-celular.webp', 'Acerca tu celular y mira el menú'),
+        img('pf-mi-panel.webp', 'El dueño actualiza su menú')
       ]
     },
     {
