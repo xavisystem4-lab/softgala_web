@@ -43,19 +43,16 @@
       ]
     },
     {
-      nombre: 'Plataforma Multiagente', tipo: 'Agentes de IA para desarrollo de software', cliente: 'Herramienta propia de SoftGala',
+      nombre: 'Plataforma Multiagente', sitio: 'conoce/multiagente.html', tipo: 'Agentes de IA para desarrollo de software', cliente: 'Herramienta propia de SoftGala',
       f: ['escritorio', 'android', 'web'],
       desc: 'Plataforma para continuar proyectos de software con un equipo de agentes de inteligencia artificial desde Windows o Android. El trabajo corre en un servidor siempre encendido, así que avanza aunque se cierre la laptop, y cada cambio se revisa y aprueba antes de integrarse.',
       puntos: ['Conecta repositorios de GitHub y varios proveedores de IA', 'Equipo de agentes: propuestas, revisión cruzada y coordinador', 'Cada agente trabaja en su rama y en un entorno aislado', 'Revisión de cambios, aprobación y reversión con un clic', 'Instrucciones por voz, app de Windows y APK de Android'],
       tec: ['TypeScript', 'React', 'Electron', 'Capacitor', 'Docker'],
       vistas: [
-        img('multiagente-logo.svg', 'Logotipo de la Plataforma Multiagente', true, 'radial-gradient(circle,#1e3a6b,#070b16 72%)'),
-        mk(win('Plataforma Multiagente · Proyecto',
-          lado('AGENTES', ['Proyectos', 'Agentes', 'Modelos IA', 'Auditoría']) +
-          main(cab('Continuar proyecto', 'Equipo de agentes · ronda 2 de 3') +
-            lista([['Coordinador', pill('Síntesis')], ['Agente backend', pill('Propuesta lista')], ['Agente interfaz', pill('Revisando', 'w')], ['Agente pruebas', pill('Validando', 'w')]]) +
-            `<div class="mk-row" style="margin-top:auto">${btn('Ver cambios', 1)}${btn('Aprobar')}</div>`)
-        ), '#3a66a8', '#8fb4ff')
+        img('pf-ma-proyectos.webp', 'Todos tus repositorios'),
+        img('pf-ma-equipo.webp', 'Proponen, se revisan y se coordinan'),
+        img('pf-ma-cambios.webp', 'Tú tienes la última palabra'),
+        img('pf-ma-voz.webp', 'Instrucciones desde el celular')
       ]
     },
     {

@@ -69,33 +69,28 @@
       ]
     },
     {
-      nombre: 'Licencias SoftGala', tipo: 'Activador de licencias', cliente: 'Herramienta propia de SoftGala',
+      nombre: 'Licencias SoftGala', sitio: 'conoce/licencias.html', tipo: 'Activador de licencias', cliente: 'Herramienta propia de SoftGala',
       f: ['escritorio'],
       desc: 'Aplicación de Windows que genera licencias firmadas digitalmente para cada cliente e instalación: mensuales, anuales, permanentes o de prueba, sin necesidad de un servidor.',
       puntos: ['Licencia por cliente con ID único', 'Activa o desactiva funciones por casilla', 'Una licencia de un producto nunca activa otro'],
       tec: ['C# · .NET', 'Firma ECDSA', 'Windows'],
       vistas: [
-        img('licencias-icono.webp', 'Ícono de Licencias SoftGala', true, 'radial-gradient(circle,#2b2a57,#070b16 70%)'),
-        mk(win('Licencias SoftGala · v1.4',
-          lado('PRODUCTOS', ['Enlace Móvil', 'CHECK', 'SG-BD', 'Clientes'], 0) +
-          main(cab('Generar licencia', 'Cliente: Restaurante Centro') + `<div class="mk-campo">ID equipo: 7F3A-91C2-44B8-E0D1-6</div>` +
-            `<div class="mk-row">${btn('Mensual', 1)}${btn('Anual')}${btn('Permanente', 1)}${btn('Prueba', 1)}</div>` +
-            `<div class="mk-grid" style="grid-template-columns:1fr 1fr;flex:none"><span class="mk-check"><i></i>Comandas</span><span class="mk-check"><i></i>Cajón de dinero</span><span class="mk-check"><i></i>Ticket personalizado</span><span class="mk-check"><i class="n"></i>Multisucursal</span></div>` +
-            `<div class="mk-campo" style="color:#3ddc97">SG2-••••••••••••••••••••••••A9F2K</div>` + btn('Copiar licencia'))
-        ), '#6c5cff', '#a99cff')
+        img('pf-lc-clientes.webp', 'Todos tus clientes y licencias'),
+        img('pf-lc-generar.webp', 'Elige tipo y funciones'),
+        img('pf-lc-licencia.webp', 'Firmada y lista para entregar')
       ]
     },
     {
-      nombre: 'SOFTGALA CHECK', tipo: 'Asistencia y nómina con huella', cliente: 'Producto SoftGala para empresas',
+      nombre: 'SOFTGALA CHECK', sitio: 'conoce/softgala-check.html', tipo: 'Asistencia y nómina con huella', cliente: 'Producto SoftGala para empresas',
       f: ['escritorio', 'hardware'],
       desc: 'Sistema de escritorio para registrar entradas y salidas con lector de huella y calcular la nómina con turnos, incidencias y reportes. Funciona sin conexión y se sincroniza con un ERP en la nube.',
       puntos: ['Checadores adicionales conectados por red', 'Nómina configurable y exportación a Excel', 'Usuarios con roles y ERP web para consultar'],
       tec: ['WinUI 3', '.NET 8', 'SQLite', 'Supabase'],
       vistas: [
-        img('check-icono.webp', 'Ícono de SOFTGALA CHECK', true, 'radial-gradient(circle,#162f5a,#070b16 70%)'),
-        mk(win('SOFTGALA CHECK · Checador',
-          main(`<div class="mk-row" style="flex:1;gap:14px"><div style="flex:1;display:grid;place-items:center;gap:6px;text-align:center"><div class="mk-scan" style="border-radius:50%;padding:12px;border:1px solid rgba(111,168,255,.3)">${huella}</div><div class="mk-h">Coloca tu dedo en el lector</div><div class="mk-sub">Jueves · 08:02:17</div></div><div style="flex:1.2;display:flex;flex-direction:column;gap:5px"><div class="mk-h">Últimos registros</div>${lista([['María López', pill('Entrada 08:01')], ['José Ramírez', pill('Entrada 07:58')], ['Ana Torres', pill('Retardo 08:16', 'w')], ['Luis Pérez', pill('Salida 08:00', 'r')]])}</div></div>`)
-        ))
+        img('pf-ck-asistencia.webp', 'La asistencia del día, en vivo'),
+        img('pf-ck-nomina.webp', 'La nómina se calcula sola'),
+        img('pf-ck-checadores.webp', 'Varios checadores, una sola base'),
+        img('pf-ck-erp.webp', 'Consulta desde cualquier lugar')
       ]
     },
     {

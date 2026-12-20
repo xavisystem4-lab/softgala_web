@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reloj Checador · Asistencia con relojes biométricos ZKTeco | SoftGala</title>
+<meta name="description" content="Reloj Checador es una app de Windows que se conecta directamente por red con los relojes checadores ZKTeco para descargar las checadas. Guarda todo en una base local, sigue funcionando sin internet y sincroniza la asistencia con un panel en la nube.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reloj Checador · Tus relojes ZKTeco, conectados a la nube.">
+<meta property="og:description" content="Reloj Checador es una app de Windows que se conecta directamente por red con los relojes checadores ZKTeco para descargar las checadas. Guarda todo en una base local, sigue funcionando sin internet y ">
+<meta property="og:image" content="https://softgala.com.mx/assets/portafolio/pf-rc-relojes.webp">
+<meta property="og:url" content="https://softgala.com.mx/conoce/reloj-checador.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A1530">
+<link rel="icon" href="../assets/portafolio/mini/reloj-checador.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  :root{
+    --noche:#0A1530; --noche-2:#0F1D40; --noche-3:#16295A; --violeta:#5B4A86; --lila:#C9BDF0;
+    --naranja:#2563EB; --naranja-2:#1E3A8A; --ambar:#38BDF8; --crema:#FFF6EE; --hueso:#F7F5FA;
+    --tinta:#1E1530; --tenue:#6B6280; --linea:#E7E2EE; --verde:#1F9D5B; --rojo:#E3261C;
+    --f-titulo:"Space Grotesk", "Inter", system-ui, sans-serif; --f-texto:"Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--hueso);color:var(--tinta);font:16px/1.6 var(--f-texto);-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  main{overflow-x:clip}
+  a{color:inherit}
+  .contenedor{width:min(1180px,100%);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  h1,h2,h3{font-family:var(--f-titulo);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+  .eti{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:14px;font-weight:800;text-decoration:none;font-size:15.5px;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer;border:0}
+  .boton:active{transform:scale(.98)}
+  .boton.primario{background:linear-gradient(135deg,var(--naranja),var(--naranja-2));color:#fff;box-shadow:0 10px 30px rgba(37,99,235,.4)}
+  .boton.primario:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(37,99,235,.5)}
+  .boton.secundario{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.22)}
+  .boton.secundario:hover{background:rgba(255,255,255,.14)}
+
+  /* ---------- Encabezado ---------- */
+  .barra{position:sticky;top:0;z-index:20;background:rgba(20,14,31,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--noche);z-index:30}
+  .barra .contenedor{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+  .barra .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+  .barra .logo img{width:36px;height:36px}
+  .barra .logo b{font:700 18px/1 var(--f-titulo);letter-spacing:.02em}
+  .barra .logo span{display:block;font-size:10.5px;letter-spacing:.32em;color:var(--naranja);font-weight:800;margin-top:3px}
+  .barra nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+  .barra nav a{color:rgba(255,255,255,.75);text-decoration:none}
+  .barra nav a:hover{color:#fff}
+  .barra .boton{padding:10px 16px;font-size:14px}
+  @media (max-width:860px){.barra nav{display:none}}
+
+  /* ---------- Menú ---------- */
+  [id]{scroll-margin-top:84px}
+  .barra-der{display:flex;align-items:center;gap:10px}
+  .boton-menu{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font:800 14px var(--f-texto,inherit);cursor:pointer}
+  .boton-menu:hover{background:rgba(255,255,255,.16)}
+  .hamb{display:grid;gap:4px;width:18px}.hamb i{display:block;height:2px;border-radius:2px;background:var(--naranja)}
+  .menu-fondo{position:fixed;inset:0;z-index:60;background:rgba(10,6,18,.6);backdrop-filter:blur(4px)}
+  .menu-panel{position:fixed;z-index:61;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px));overflow:auto;padding:22px;border-radius:24px;background:linear-gradient(160deg,#241838,#140E1F);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.5);color:#fff;animation:menu-entra .22s ease-out}
+  @keyframes menu-entra{from{opacity:0;transform:translate(-50%,-12px)}}
+  .menu-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+  .menu-cab b{font:700 20px/1.2 var(--f-titulo)}
+  .menu-cerrar{width:42px;height:42px;border-radius:12px;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .menu-rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  @media (max-width:640px){.menu-rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:380px){.menu-rejilla{grid-template-columns:1fr}}
+  .menu-op{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;text-decoration:none;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:transform .15s,background .15s,border-color .15s;min-width:0}
+  .menu-op:hover{transform:translateY(-2px);background:rgba(255,255,255,.12);border-color:var(--c)}
+  .menu-op .mi{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;background:var(--c);box-shadow:0 8px 20px -6px var(--c)}
+  .menu-op b{display:block;font-size:14.5px;line-height:1.2}
+  .menu-op small{display:block;margin-top:3px;font-size:12px;color:rgba(255,255,255,.62);line-height:1.3}
+  .c1{--c:#E5484D}.c2{--c:#3E8EF7}.c3{--c:#2563EB}.c4{--c:#22B07D}.c5{--c:#8B5CF6}.c6{--c:#E9A400}.c7{--c:#14B8A6}.c8{--c:#6366F1}.c9{--c:#EC4899}
+  .menu-wa{width:100%;margin-top:14px;text-align:center}
+  @media (max-width:480px){.barra .boton.primario{display:none}.barra .logo b{font-size:16px}}
+
+  /* ---------- Héroe ---------- */
+  .heroe{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 85% 10%,rgba(37,99,235,.28),transparent 60%),radial-gradient(900px 500px at 0% 100%,rgba(91,74,134,.55),transparent 60%),var(--noche);color:#fff;padding-block:72px 96px}
+  .heroe::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%);pointer-events:none}
+  .heroe .contenedor{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+  @media (max-width:960px){.heroe .contenedor{grid-template-columns:1fr}.heroe{padding-block:48px 72px}}
+  .heroe .eti{background:rgba(37,99,235,.16);color:var(--ambar);border:1px solid rgba(37,99,235,.35)}
+  .heroe .eti i{width:8px;height:8px;border-radius:50%;background:#3BE38A;box-shadow:0 0 0 0 rgba(59,227,138,.6);animation:pulso 1.8s infinite}
+  @keyframes pulso{70%{box-shadow:0 0 0 10px rgba(59,227,138,0)}100%{box-shadow:0 0 0 0 rgba(59,227,138,0)}}
+  .heroe h1{font-size:clamp(38px,6vw,68px);margin:18px 0 18px}
+  .heroe h1 em{font-style:normal;background:linear-gradient(90deg,var(--ambar),var(--naranja));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .heroe p.lead{font-size:clamp(17px,2vw,20px);color:rgba(255,255,255,.78);max-width:56ch;margin:0 0 30px}
+  .heroe .acciones{display:flex;flex-wrap:wrap;gap:12px}
+  .heroe .pruebas{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;color:rgba(255,255,255,.7);font-size:14px}
+  .heroe .pruebas span{display:flex;align-items:center;gap:8px}
+  .heroe .pruebas svg{color:var(--naranja)}
+
+  /* Celular */
+  .escena{position:relative;display:flex;justify-content:center;min-height:540px}
+  .celular{position:relative;width:min(290px,72vw);aspect-ratio:9/18.6;border-radius:42px;padding:12px;background:linear-gradient(160deg,#3A2D52,#120C1C);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.08);transform:rotate(-3deg)}
+  .celular::before{content:"";position:absolute;top:22px;left:50%;width:84px;height:22px;border-radius:99px;background:#0B0712;transform:translateX(-50%);z-index:2}
+  .celular .pantalla{width:100%;height:100%;border-radius:32px;overflow:hidden;background:#F6F4F9}
+  .celular .pantalla img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .aviso-flotante{position:absolute;z-index:3;display:flex;gap:12px;align-items:flex-start;width:min(300px,80vw);padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.96);color:var(--tinta);box-shadow:0 20px 50px rgba(0,0,0,.35);font-size:13px;line-height:1.4;animation:flota 6s ease-in-out infinite}
+  .aviso-flotante b{display:block;font-size:13.5px}
+  .aviso-flotante small{color:var(--tenue)}
+  .aviso-flotante .ico{flex-shrink:0;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+  .aviso-flotante.a1{top:40px;right:-6px}
+  .aviso-flotante.a2{bottom:70px;left:-10px;animation-delay:-3s}
+  @keyframes flota{50%{transform:translateY(-10px)}}
+  @media (max-width:560px){.aviso-flotante.a1{right:0;top:0}.aviso-flotante.a2{left:0;bottom:20px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+
+  /* ---------- Secciones ---------- */
+  section{padding-block:96px}
+  @media (max-width:720px){section{padding-block:64px}}
+  .cabeza{max-width:760px;margin:0 auto 52px;text-align:center}
+  .cabeza .eti{background:rgba(37,99,235,.12);color:var(--naranja-2)}
+  .cabeza h2{font-size:clamp(30px,4.2vw,46px);margin:14px 0 14px}
+  .cabeza p{color:var(--tenue);font-size:17.5px;margin:0}
+
+  /* Problema */
+  .problema{background:#fff}
+  .riesgos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  @media (max-width:960px){.riesgos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:520px){.riesgos{grid-template-columns:1fr}}
+  .riesgo{padding:24px;border-radius:20px;background:var(--hueso);border:1px solid var(--linea);transition:transform .2s,box-shadow .2s}
+  .riesgo:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,21,48,.08)}
+  .riesgo .ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#FDE7E6;color:var(--rojo);margin-bottom:14px}
+  .riesgo h3{font-size:19px;margin-bottom:6px}
+  .riesgo p{margin:0;color:var(--tenue);font-size:14.5px}
+
+  /* Cómo funciona */
+  .funciona{background:linear-gradient(180deg,var(--noche),var(--noche-2));color:#fff;position:relative;overflow:hidden}
+  .funciona .cabeza .eti{background:rgba(37,99,235,.16);color:var(--ambar)}
+  .funciona .cabeza p{color:rgba(255,255,255,.7)}
+  .flujo{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  @media (max-width:960px){.flujo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:540px){.flujo{grid-template-columns:1fr}}
+  .nodo{position:relative;padding:26px 22px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+  .nodo .num{position:absolute;top:18px;right:20px;font:700 44px/1 var(--f-titulo);color:rgba(255,255,255,.08)}
+  .nodo .ic{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:linear-gradient(135deg,var(--naranja),var(--naranja-2));box-shadow:0 10px 26px rgba(37,99,235,.35)}
+  .nodo:nth-child(2) .ic{background:linear-gradient(135deg,#7C6BB0,var(--violeta));box-shadow:0 10px 26px rgba(91,74,134,.45)}
+  .nodo:nth-child(3) .ic{background:linear-gradient(135deg,#3BA7F0,#2563EB);box-shadow:0 10px 26px rgba(37,99,235,.35)}
+  .nodo:nth-child(4) .ic{background:linear-gradient(135deg,#3BE38A,var(--verde));box-shadow:0 10px 26px rgba(31,157,91,.35)}
+  .nodo h3{font-size:19px;margin-bottom:8px}
+  .nodo p{margin:0;color:rgba(255,255,255,.7);font-size:14.5px}
+  .nodo .dato{display:inline-block;margin-top:14px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.08);font-size:12px;font-weight:700;color:var(--ambar)}
+  .linea-viva{grid-column:1 / -1;height:6px;border-radius:99px;margin-top:8px;background:linear-gradient(90deg,var(--naranja),#7C6BB0,#3BA7F0,#3BE38A);background-size:200% 100%;animation:corre 4s linear infinite;opacity:.85}
+  @keyframes corre{to{background-position:-200% 0}}
+  .tiempo{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:40px}
+  .tiempo div{padding:16px 22px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);text-align:center;min-width:180px}
+  .tiempo b{display:block;font:700 30px/1.1 var(--f-titulo);color:var(--ambar)}
+  .tiempo span{font-size:13px;color:rgba(255,255,255,.7)}
+
+  /* Funciones */
+  .funciones{background:var(--hueso)}
+  .bloque{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;margin-bottom:96px}
+  .bloque:last-child{margin-bottom:0}
+  .bloque.reves{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .bloque.reves .texto{order:2}
+  @media (max-width:960px){.bloque,.bloque.reves{grid-template-columns:1fr;gap:28px;margin-bottom:64px}.bloque.reves .texto{order:0}}
+  .texto .eti{background:rgba(37,99,235,.12);color:var(--naranja-2)}
+  .texto h3{font-size:clamp(26px,3.2vw,36px);margin:14px 0 12px}
+  .texto p{color:var(--tenue);margin:0 0 18px;font-size:16.5px}
+  .lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .lista li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+  .lista li::before{content:"";flex-shrink:0;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--naranja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat}
+  .marco{position:relative;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(30,21,48,.16);border:1px solid var(--linea)}
+  .marco .ventana{display:flex;gap:7px;padding:12px 14px;background:#F1EEF6;border-bottom:1px solid var(--linea)}
+  .marco .ventana i{width:11px;height:11px;border-radius:50%;background:#E3261C}.marco .ventana i:nth-child(2){background:#F5B400}.marco .ventana i:nth-child(3){background:#1F9D5B}
+  .marco .ventana span{margin-left:10px;font-size:12px;color:var(--tenue)}
+  .marco.alto{max-height:620px}
+  .marco.alto img{object-fit:cover;object-position:top}
+  .resplandor{position:relative}
+  .resplandor::before{content:"";position:absolute;inset:-30px;z-index:-1;background:radial-gradient(closest-side,rgba(37,99,235,.28),transparent);filter:blur(10px)}
+
+  /* Alertas (maqueta) */
+  .alertas-demo{display:grid;gap:12px;padding:26px;border-radius:24px;background:linear-gradient(160deg,var(--noche-2),var(--noche-3));box-shadow:0 30px 70px rgba(30,21,48,.3)}
+  .alerta{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:#fff;border-left:5px solid var(--rojo);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .alerta.media{border-left-color:#F5B400}.alerta.baja{border-left-color:#3BA7F0}
+  .alerta .ic{flex-shrink:0;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#FDE7E6;color:var(--rojo)}
+  .alerta.media .ic{background:#FFF4D6;color:#B07A00}.alerta.baja .ic{background:#E3F2FD;color:#1D6FB8}
+  .alerta b{display:block;font-size:14.5px}
+  .alerta p{margin:2px 0 0;font-size:13px;color:var(--tenue)}
+  .alerta .riesgo-pill{margin-left:auto;flex-shrink:0;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;background:#FDE7E6;color:var(--rojo);text-transform:uppercase}
+  .alerta.media .riesgo-pill{background:#FFF4D6;color:#B07A00}.alerta.baja .riesgo-pill{background:#E3F2FD;color:#1D6FB8}
+  .alertas-demo .pie{display:flex;justify-content:space-between;color:rgba(255,255,255,.65);font-size:12.5px;padding:4px 4px 0}
+
+  /* Rejilla de funciones */
+  .rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  @media (max-width:960px){.rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.rejilla{grid-template-columns:1fr}}
+  .tarjeta{padding:26px;border-radius:22px;background:#fff;border:1px solid var(--linea);transition:transform .2s,box-shadow .2s,border-color .2s}
+  .tarjeta:hover{transform:translateY(-4px);box-shadow:0 22px 46px rgba(30,21,48,.1);border-color:#F5C9A5}
+  .tarjeta .ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--crema);color:var(--naranja-2);margin-bottom:16px}
+  .tarjeta h3{font-size:19px;margin-bottom:6px}
+  .tarjeta p{margin:0;color:var(--tenue);font-size:14.5px}
+
+  /* Antes y después */
+  .cambio{background:#fff}
+  .comparar{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:820px){.comparar{grid-template-columns:1fr}}
+  .lado{padding:30px;border-radius:24px}
+  .lado.antes{background:#F7F2F2;border:1px solid #F0D9D7}
+  .lado.despues{background:linear-gradient(160deg,var(--noche-2),var(--noche-3));color:#fff;box-shadow:0 30px 60px rgba(30,21,48,.25)}
+  .lado h3{font-size:24px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .lado ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .lado li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+  .lado li i{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:14px}
+  .lado.antes li i{background:#FDE7E6;color:var(--rojo)}
+  .lado.despues li i{background:rgba(59,227,138,.18);color:#3BE38A}
+  .lado.despues li span{color:rgba(255,255,255,.88)}
+
+  /* Números */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
+  @media (max-width:860px){.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .numero{padding:24px;border-radius:20px;text-align:center;background:var(--crema);border:1px solid #F8DCC4}
+  .numero b{display:block;font:700 40px/1 var(--f-titulo);background:linear-gradient(135deg,var(--naranja),var(--naranja-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .numero span{display:block;margin-top:8px;color:var(--tenue);font-size:14px}
+
+  /* Seguridad */
+  .seguridad{background:var(--hueso)}
+  .confianza{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  @media (max-width:900px){.confianza{grid-template-columns:1fr}}
+  .confianza .tarjeta .ic{background:#E8F7EF;color:var(--verde)}
+
+  /* Preguntas */
+  .preguntas{background:#fff}
+  .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+  details{border:1px solid var(--linea);border-radius:16px;background:var(--hueso);padding:0 20px;transition:background .2s}
+  details[open]{background:#fff;box-shadow:0 14px 34px rgba(30,21,48,.07)}
+  summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font:700 22px/1 var(--f-titulo);color:var(--naranja)}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 18px;color:var(--tenue)}
+
+  /* Llamado final */
+  .final{background:radial-gradient(900px 400px at 50% 0%,rgba(37,99,235,.35),transparent 70%),var(--noche);color:#fff;text-align:center}
+  .final h2{font-size:clamp(32px,4.6vw,52px);margin:16px 0 14px}
+  .final p{color:rgba(255,255,255,.75);font-size:18px;max-width:60ch;margin:0 auto 30px}
+  .final .eti{background:rgba(37,99,235,.16);color:var(--ambar)}
+  .wa-flotante{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 10px 30px rgba(37,211,102,.45);transition:transform .15s}
+  .wa-flotante:hover{transform:scale(1.08)}
+  .wa-flotante::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;opacity:.5;animation:wa-pulso 2s ease-out infinite;z-index:-1}
+  @keyframes wa-pulso{to{transform:scale(1.6);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.wa-flotante::before{animation:none}}
+  .boton.whatsapp{background:#25D366;color:#fff;box-shadow:0 10px 30px rgba(37,211,102,.35);font-size:17px;padding:17px 28px}
+  .boton.whatsapp:hover{background:#1ebe5a;transform:translateY(-2px)}
+  footer{background:#0D0915;color:rgba(255,255,255,.6);font-size:13.5px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+  footer .contenedor{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+  footer b{color:var(--naranja)}
+
+  /* Aparecer al bajar */
+  .revela{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .revela.visible{opacity:1;transform:none}
+  .sin-js .revela{opacity:1;transform:none}
+
+  /* Datos de contacto */
+  .datos-contacto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;max-width:740px;margin:34px auto 0;text-align:left}
+  .datos-contacto>a,.datos-contacto>div{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;transition:transform .15s,border-color .15s;min-width:0}
+  .datos-contacto>a:hover{transform:translateY(-2px);border-color:#2563EB}
+  .dc-ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#2563EB;color:#fff}
+  .dc-ico svg{width:20px;height:20px}
+  .datos-contacto small{display:block;font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.02em}
+  .datos-contacto b{display:block;font-size:14.5px;font-weight:700;color:#fff;overflow-wrap:anywhere}
+  .dc-firma{margin:18px auto 0!important;font-size:14px!important;color:rgba(255,255,255,.6)!important}
+  footer a{color:inherit;text-decoration:none} footer a:hover{text-decoration:underline}
+
+  .escena.ancha{align-items:center;min-height:520px}
+  .escena.ancha .marco{width:100%;max-width:640px;border-color:rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+  .escena.ancha .marco .ventana{background:#151a26;border-color:rgba(255,255,255,.08)}
+  .escena.ancha .marco .ventana span{color:#9aa3b8}
+  .escena.ancha .aviso-flotante.a1{top:-10px;right:-14px}
+  .escena.ancha .aviso-flotante.a2{bottom:-6px;left:-18px}
+  .logo img{border-radius:9px}
+  .marco img{width:100%}
+  @media (max-width:900px){.escena.ancha{min-height:0;padding:30px 0}.escena.ancha .aviso-flotante.a1{right:0;top:-24px}.escena.ancha .aviso-flotante.a2{left:0;bottom:-30px}}
+
+.prioridad{padding:90px 0 40px;background:radial-gradient(900px 420px at 50% 0,rgba(var(--acc-rgb,255,121,0),.16),transparent 70%)}
+.prio-rej{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.prio{position:relative;border-radius:24px;padding:28px 26px;background:#fff;border:1px solid rgba(0,0,0,.07);border-top:4px solid var(--naranja);box-shadow:0 24px 50px -30px rgba(0,0,0,.35)}
+.prio .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--naranja);color:#fff;margin-bottom:16px}
+.prio .ic svg{width:26px;height:26px}
+.prio .n{position:absolute;top:20px;right:24px;font-size:46px;font-weight:800;opacity:.12;line-height:1}
+.prio h3{font-size:22px;margin-bottom:8px}
+.prio p{opacity:.85;line-height:1.55;margin-bottom:14px}
+.prio ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.prio li{display:flex;gap:9px;align-items:flex-start;font-size:15px}
+.prio li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--ambar)}
+@media(max-width:900px){.prio-rej{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="sin-js">
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="logo" href="#inicio"><img src="../assets/portafolio/mini/reloj-checador.webp" alt=""><div><b>RELOJ</b><span>CHECADOR</span></div></a>
+    <nav aria-label="Secciones">
+      
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#seguridad">Confianza</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <div class="barra-der">
+    <button type="button" class="boton-menu" id="boton-menu" aria-expanded="false" aria-controls="menu-panel"><span class="hamb"><i></i><i></i><i></i></span>Menú</button>
+    <a class="boton primario" href="https://wa.me/526863194928?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Reloj%20Checador" target="_blank" rel="noopener">Quiero Reloj Checador</a>
+    </div>
+  </div>
+</header>
+<div class="menu-fondo" id="menu-fondo" hidden></div>
+<div class="menu-panel" id="menu-panel" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+  <div class="menu-cab"><b>¿Qué quieres conocer?</b><button type="button" class="menu-cerrar" id="menu-cerrar" aria-label="Cerrar menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <nav class="menu-rejilla" aria-label="Menú de secciones"><a class="menu-op c1" href="#problema"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span><span><b>El reto</b><small>Los relojes guardan la asistencia, pero sa</small></span></a><a class="menu-op c2" href="#como-funciona"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/></svg></span><span><b>Cómo funciona</b><small>Paso a paso</small></span></a><a class="menu-op c3" href="#funciones"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span><span><b>Funciones</b><small>Todo lo que incluye</small></span></a><a class="menu-op c7" href="#beneficios"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Beneficios</b><small>Antes y después</small></span></a><a class="menu-op c8" href="#seguridad"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Confianza</b><small>Tu información protegida</small></span></a><a class="menu-op c9" href="#preguntas"><span class="mi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><span><b>Preguntas</b><small>Resolvemos tus dudas</small></span></a></nav>
+  <a class="boton whatsapp menu-wa" href="https://wa.me/526863194928?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Reloj%20Checador" target="_blank" rel="noopener">Solicita tu demostración por WhatsApp</a>
+</div>
+
+<main id="inicio">
+  <section class="heroe">
+    <div class="contenedor">
+      <div class="revela">
+        <span class="eti"><i></i> Asistencia con relojes biométricos ZKTeco</span>
+        <h1>Tus relojes ZKTeco, <em>conectados a la nube.</em></h1>
+        <p class="lead">Reloj Checador es una app de Windows que se conecta directamente por red con los relojes checadores ZKTeco para descargar las checadas. Guarda todo en una base local, sigue funcionando sin internet y sincroniza la asistencia con un panel en la nube.</p>
+        <div class="acciones">
+          <a class="boton primario" href="https://wa.me/526863194928?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Reloj%20Checador" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/></svg> Solicita tu demostración</a>
+          
+          <a class="boton secundario" href="#como-funciona">Ver cómo funciona</a>
+        </div>
+        <div class="pruebas"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Conexión directa por red</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Base de datos local</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sincronización con la nube</span></div>
+      </div>
+      <div class="escena ancha revela" aria-hidden="true">
+        <div class="marco"><div class="ventana"><i></i><i></i><i></i><span>Reloj Checador</span></div><img src="../assets/portafolio/pf-rc-relojes.webp" alt="" width="1440" height="855"></div>
+        <div class="aviso-flotante a1"><span class="ico" style="background:linear-gradient(135deg,#16A34A,#16A34Acc)">⏱</span><div><b>46 checadas descargadas</b>RC1N · 192.168.1.224<br><small>hace 2 min</small></div></div>
+        <div class="aviso-flotante a2"><span class="ico" style="background:linear-gradient(135deg,#F59E0B,#F59E0Bcc)">☁</span><div><b>Sin internet</b>3 registros en cola<br><small>Se envían solos</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="problema" id="problema">
+    <div class="contenedor">
+      <div class="cabeza revela"><span class="eti">El reto</span><h2>Los relojes guardan la asistencia, pero sacarla es otro problema</h2><p>Descargar por USB, programas que fallan en Windows 11 y datos que nunca llegan a la oficina.</p></div>
+      <div class="riesgos"><article class="riesgo revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></div><h3>Descargas por USB</h3><p>Hay que ir al reloj con una memoria.</p></article><article class="riesgo revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Programas que fallan</h3><p>Controladores viejos que no funcionan en Windows 11.</p></article><article class="riesgo revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/></svg></div><h3>Sin internet, sin datos</h3><p>Si se cae la red se pierde el registro.</p></article><article class="riesgo revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></div><h3>Reportes a mano</h3><p>Pasar las checadas a Excel.</p></article></div>
+    </div>
+  </section>
+
+  <section class="funciona" id="como-funciona">
+    <div class="contenedor">
+      <div class="cabeza revela"><span class="eti">Cómo funciona</span><h2>Del reloj a la nube, sin intervención</h2><p>Conexión nativa por red con el protocolo del reloj, sin componentes externos.</p></div>
+      <div class="flujo"><article class="nodo revela"><span class="num">01</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></div><h3>Se conecta al reloj</h3><p>Por la red local, directo al RC1N o F22/ID.</p><span class="dato">Sin USB</span></article><article class="nodo revela"><span class="num">02</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><h3>Descarga las checadas</h3><p>Lee los registros y los guarda en la base local.</p><span class="dato">SQLite</span></article><article class="nodo revela"><span class="num">03</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Sigue sin internet</h3><p>La base local nunca se detiene.</p><span class="dato">Cola de envío</span></article><article class="nodo revela"><span class="num">04</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/></svg></div><h3>Sincroniza</h3><p>Envía la asistencia al panel en la nube.</p><span class="dato">Automático</span></article><div class="linea-viva" aria-hidden="true"></div></div>
+      <div class="tiempo revela"><div><b>ZKTeco</b><span>RC1N y F22/ID</span></div><div><b>Offline</b><span>primero</span></div><div><b>Nube</b><span>para consultar</span></div></div>
+    </div>
+  </section>
+
+  <section class="funciones" id="funciones">
+    <div class="contenedor">
+      <div class="cabeza revela"><span class="eti">Funciones</span><h2>Las ventanas del sistema</h2><p>Así se ve Reloj Checador en el día a día.</p></div>
+      
+      <div class="bloque" id="f1">
+        <div class="texto revela">
+          <span class="eti">Relojes</span>
+          <h3>Todos los relojes en una pantalla</h3>
+          <p>Modelo, IP, usuarios y estado de cada reloj, con la descarga en vivo.</p>
+          <ul class="lista"><li>Búsqueda de relojes en la red</li><li>Estado en línea</li><li>Descarga con un botón</li><li>Progreso de la descarga</li></ul>
+        </div>
+        <div class="revela resplandor">
+          <div class="marco">
+            <div class="ventana"><i></i><i></i><i></i><span>Reloj Checador · Relojes</span></div>
+            <img src="../assets/portafolio/pf-rc-relojes.webp" alt="Todos los relojes en una pantalla — Reloj Checador" loading="lazy" width="1440" height="855">
+          </div>
+        </div>
+      </div>
+      <div class="bloque reves" id="f2">
+        <div class="texto revela">
+          <span class="eti">Checadas</span>
+          <h3>Cada checada, con su envío a la nube</h3>
+          <p>Hora, empleado, tipo de checada y reloj, con el estado de envío de cada registro.</p>
+          <ul class="lista"><li>Entrada, comida y salida</li><li>Por reloj</li><li>Estado de envío</li><li>Exportar a Excel</li></ul>
+        </div>
+        <div class="revela resplandor">
+          <div class="marco">
+            <div class="ventana"><i></i><i></i><i></i><span>Reloj Checador · Checadas</span></div>
+            <img src="../assets/portafolio/pf-rc-checadas.webp" alt="Cada checada, con su envío a la nube — Reloj Checador" loading="lazy" width="1440" height="855">
+          </div>
+        </div>
+      </div>
+      <div class="bloque" id="f3">
+        <div class="texto revela">
+          <span class="eti">Sincronización</span>
+          <h3>Aunque se caiga el internet</h3>
+          <p>La base local guarda todo y la cola de envío reintenta hasta que la nube recibe cada registro.</p>
+          <ul class="lista"><li>Base local siempre disponible</li><li>Cola de envío</li><li>Reintento automático</li><li>Sin registros perdidos</li></ul>
+        </div>
+        <div class="revela resplandor">
+          <div class="marco">
+            <div class="ventana"><i></i><i></i><i></i><span>Reloj Checador · Sincronización</span></div>
+            <img src="../assets/portafolio/pf-rc-sync.webp" alt="Aunque se caiga el internet — Reloj Checador" loading="lazy" width="1440" height="855">
+          </div>
+        </div>
+      </div>
+      <div class="confianza" id="mas-funciones" style="margin-top:24px"><article class="tarjeta revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Varios relojes</h3><p>En la misma red.</p></article><article class="tarjeta revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-2.8-1.8-5-4.5-5.7"/></svg></div><h3>Empleados</h3><p>Con su número del reloj.</p></article><article class="tarjeta revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><h3>Reportes</h3><p>Por periodo.</p></article><article class="tarjeta revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/></svg></div><h3>Panel en la nube</h3><p>Para consultar fuera.</p></article><article class="tarjeta revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Actualizar versión</h3><p>Con un botón.</p></article><article class="tarjeta revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Windows 11</h3><p>Sin componentes antiguos.</p></article></div>
+    </div>
+  </section>
+
+  <section class="cambio" id="beneficios">
+    <div class="contenedor">
+      <div class="cabeza revela"><span class="eti">Antes y después</span><h2>Lo que cambia con Reloj Checador</h2><p>Menos trabajo a mano, más control y decisiones con información real.</p></div>
+      <div class="comparar">
+        <div class="lado antes revela"><h3>Sin Reloj Checador</h3><ul><li><i>✕</i><span>Descargas por USB.</span></li><li><i>✕</i><span>Programas que fallan en Windows 11.</span></li><li><i>✕</i><span>Datos perdidos sin internet.</span></li><li><i>✕</i><span>Checadas pasadas a mano a Excel.</span></li><li><i>✕</i><span>Sin consulta remota.</span></li></ul></div>
+        <div class="lado despues revela"><h3>Con Reloj Checador</h3><ul><li><i>✓</i><span>Descarga por red con un botón.</span></li><li><i>✓</i><span>Conexión nativa, sin componentes antiguos.</span></li><li><i>✓</i><span>Base local y cola de envío.</span></li><li><i>✓</i><span>Exportación a Excel.</span></li><li><i>✓</i><span>Panel en la nube.</span></li></ul></div>
+      </div>
+      <div class="numeros"><div class="numero revela"><b>0</b><span>memorias USB</span></div><div class="numero revela"><b>2+</b><span>relojes por red</span></div><div class="numero revela"><b>0</b><span>registros perdidos</span></div><div class="numero revela"><b>Nube</b><span>para consultar</span></div></div>
+    </div>
+  </section>
+
+  <section class="seguridad" id="seguridad">
+    <div class="contenedor">
+      <div class="cabeza revela"><span class="eti">Confianza</span><h2>Hecho para trabajar todos los días</h2><p>Reloj Checador está hecho por SoftGala, con instalación, capacitación y soporte incluidos.</p></div>
+      <div class="confianza"><article class="tarjeta revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Conexión nativa</h3><p>Funciona en Windows 11 de 64 bits.</p></article><article class="tarjeta revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/></svg></div><h3>Offline primero</h3><p>La base local nunca se detiene.</p></article><article class="tarjeta revela"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Datos protegidos</h3><p>Acceso seguro a la nube.</p></article></div>
+    </div>
+  </section>
+
+  <section class="preguntas" id="preguntas">
+    <div class="contenedor">
+      <div class="cabeza revela"><span class="eti">Preguntas frecuentes</span><h2>Resolvemos tus dudas</h2></div>
+      <div class="faq"><details class="revela"><summary>¿Qué relojes son compatibles?</summary><p>Relojes ZKTeco con conexión por red, como RC1N y F22/ID.</p></details><details class="revela"><summary>¿Necesito internet?</summary><p>No para descargar; la nube se sincroniza cuando hay conexión.</p></details><details class="revela"><summary>¿Funciona en Windows 11?</summary><p>Sí, usa una conexión nativa sin componentes antiguos.</p></details><details class="revela"><summary>¿Puedo exportar?</summary><p>Sí, a Excel.</p></details></div>
+    </div>
+  </section>
+
+  <section class="final" id="contacto">
+    <div class="contenedor revela">
+      <span class="eti">Empieza hoy</span>
+      <h2>Lleva tus relojes ZKTeco a la nube</h2>
+      <p>Escríbenos por WhatsApp y te mostramos Reloj Checador funcionando.</p>
+      <a class="boton whatsapp" href="https://wa.me/526863194928?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Reloj%20Checador" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/></svg> Escríbenos por WhatsApp</a>
+      
+      <div class="datos-contacto" aria-label="Datos de contacto">
+        <a href="tel:+526863194928"><span class="dc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Teléfono y WhatsApp</small><b>+52 686 319 4928</b></span></a>
+        <a href="mailto:contacto@softgala.com.mx?subject=Informaci%C3%B3n%20de%20Reloj%20Checador"><span class="dc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><small>Correo</small><b>contacto@softgala.com.mx</b></span></a>
+        <a href="https://softgala.com.mx"><span class="dc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><span><small>Sitio web</small><b>softgala.com.mx</b></span></a>
+        <div><span class="dc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span><small>Ubicación</small><b>Mexicali, Baja California</b></span></div>
+      </div>
+      <p class="dc-firma">Francisco Javier Alva Galaviz · Director de SoftGala</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <span>© 2026 SoftGala · Reloj Checador · <a href="../proyecto?p=reloj-checador">Ver reseña en el portafolio</a></span>
+    <span><a href="mailto:contacto@softgala.com.mx">contacto@softgala.com.mx</a> · <a href="tel:+526863194928">686 319 4928</a> · <a href="https://softgala.com.mx">softgala.com.mx</a></span>
+    <span>Presentación v1.0 · Desarrollado por <a href="https://softgala.com.mx"><b>SoftGala</b></a></span>
+  </div>
+</footer>
+
+<a class="wa-flotante" href="https://wa.me/526863194928?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Reloj%20Checador" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/></svg></a>
+
+<script>
+  document.body.classList.remove('sin-js');
+  // Aparecer al bajar
+  const obs = 'IntersectionObserver' in window ? new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 }) : null;
+  document.querySelectorAll('.revela').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 70}ms`;
+    obs ? obs.observe(el) : el.classList.add('visible');
+  });
+  // Menú
+  const bm = document.getElementById('boton-menu'), mp = document.getElementById('menu-panel'), mf = document.getElementById('menu-fondo');
+  const menu = (abrir) => { mp.hidden = mf.hidden = !abrir; bm.setAttribute('aria-expanded', abrir); document.body.style.overflow = abrir ? 'hidden' : ''; if (abrir) mp.querySelector('a').focus(); };
+  bm.addEventListener('click', () => menu(true));
+  document.getElementById('menu-cerrar').addEventListener('click', () => menu(false));
+  mf.addEventListener('click', () => menu(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mp.hidden) menu(false); });
+  mp.querySelectorAll('.menu-op').forEach((a) => a.addEventListener('click', () => menu(false)));
+</script>
+</body>
+</html>
