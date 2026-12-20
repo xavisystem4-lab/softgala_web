@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="css/portafolio-mini.css?v=1">
 <link rel="stylesheet" href="css/novedades.css?v=1">
 <link rel="stylesheet" href="css/punto-venta.css?v=2">
+<link rel="stylesheet" href="css/rediseno.css?v=1">
 </head>
 <body>
 <div id="intro" aria-label="Presentación de SoftGala">
@@ -60,10 +61,12 @@
     <a class="marca" href="#inicio"><img src="assets/logo-sg.webp" alt="Logo SoftGala">Soft<span>Gala</span></a>
     <nav class="menu" id="menu">
       <a href="#novedades">Novedades</a>
+      <a href="#mapas">Mapas</a>
       <a href="#servicios">Servicios</a>
       <a href="#portafolio">Portafolio</a>
       <a href="#proceso">Proceso</a>
       <a href="#planes">Planes</a>
+      <a href="#detras">Nosotros</a>
       <a href="#contacto">Contacto</a>
       <a class="btn btn-p wa" data-msg="Hola SoftGala, me interesa un sistema para mi negocio." href="#">WhatsApp</a>
     </nav>
@@ -72,6 +75,36 @@
 </header>
 
 <main>
+<!-- PORTADA (rediseño 2.0) -->
+<section class="dev" id="inicio">
+  <div class="contenedor">
+    <div>
+      <span class="dev-etq"><i></i>softgala · software a la medida desde Mexicali</span>
+      <h1>Software que tu negocio usa todos los días.<span class="lt">Hecho a tu medida.</span></h1>
+      <p class="lead">Puntos de venta, comanderos para meseros, control de asistencia con huella, ERP en la nube y alertas antifraude para restaurantes, bares, farmacias, talleres y empresas. Lo diseñamos, lo programamos, lo instalamos y te damos soporte.</p>
+      <div class="acciones">
+        <a class="btn btn-p wa" data-msg="Hola SoftGala, quiero cotizar un proyecto." href="#">Cotizar por WhatsApp</a>
+        <a class="btn btn-s" href="#portafolio">Ver portafolio →</a>
+      </div>
+      <div class="dev-cifras">
+        <div><b>16+</b><span>proyectos desarrollados</span></div>
+        <div><b>3</b><span>plataformas: Windows, Android y Web</span></div>
+        <div><b>24/7</b><span>sistemas trabajando con clientes</span></div>
+      </div>
+    </div>
+    <div class="dev-der">
+      <div class="editor" aria-label="Editor de código con ejemplos de los sistemas de SoftGala">
+        <div class="ed-barra"><i></i><i></i><i></i>
+          <div class="ed-tabs"><button class="on" data-f="Centinela.cs">Centinela.cs</button><button data-f="Comanda.kt">Comanda.kt</button><button data-f="asistencia.sql">asistencia.sql</button></div>
+        </div>
+        <div class="ed-cuerpo"><div class="ed-num" id="ed-num"></div><div class="ed-cod" id="ed-cod"></div></div>
+        <div class="ed-estado" id="ed-est">cargando…</div>
+      </div>
+      <div class="ed-chip c1"><img src="assets/novedades/centinela-icono.webp" alt=""><div>Centinela<small>alertas en tiempo real</small></div></div>
+      <div class="ed-chip c2"><img src="assets/novedades/viewer-icono.webp" alt=""><div>SoftGala Viewer<small>menús en tus pantallas</small></div></div>
+    </div>
+  </div>
+</section>
 <!-- NOVEDADES: SoftGala Centinela y SoftGala Viewer -->
 <section class="nov" id="novedades" aria-label="Novedades de SoftGala">
   <div class="contenedor">
@@ -262,7 +295,7 @@
 
 
 <!-- HÉROE -->
-<section class="heroe" id="inicio">
+<section class="heroe" id="mapas">
   <canvas id="red" aria-hidden="true"></canvas>
   <div class="contenedor">
     <div>
@@ -406,6 +439,25 @@
 </section>
 
 <!-- CONTACTO -->
+<!-- DETRÁS DE SOFTGALA -->
+<section class="bloque detras" id="detras">
+  <div class="contenedor">
+    <div class="tarjeta aparece">
+      <img class="foto" src="assets/equipo/javier.webp" alt="Francisco Javier Alva Galaviz">
+      <div>
+        <span class="kicker">detrás de softgala</span>
+        <h2>Francisco Javier Alva Galaviz</h2>
+        <p>Fundador y Director de Proyectos y Tecnología. Más de 10 años en tecnología: empecé en soporte, redes y seguridad informática, y hoy diseño, programo e instalo cada sistema de SoftGala.</p>
+        <div class="chips"><span>C# · .NET 8</span><span>Kotlin</span><span>React</span><span>SQL Server</span><span>Supabase</span><span>ZKTeco</span></div>
+      </div>
+      <div class="acc">
+        <a class="btn btn-p" href="javier/">Ver su portafolio →</a>
+        <a class="btn btn-s" href="javier/CV_Francisco_Javier_Alva_Galaviz_2026.pdf">Descargar CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="bloque" id="contacto" style="padding-bottom:0">
   <div class="contenedor">
     <div class="cta aparece">
@@ -434,6 +486,7 @@
     <a class="marca" href="#inicio"><img src="assets/logo-sg.webp" alt="">Soft<span>Gala</span></a>
     <nav><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#planes">Planes</a><a href='/privacidad'>Aviso de Privacidad</a><a href='javier/'>El desarrollador</a></nav>
     <small>© <span id="anio">2026</span> SoftGala. Todos los derechos reservados.</small>
+    <span class="ver">Desarrollado por SoftGala · v2.0</span>
   </div>
 </footer>
 
@@ -458,5 +511,6 @@
 <script src="js/kiosco.js?v=20"></script>
 <script src="js/intro-sonido.js?v=13"></script>
 <script src="js/promo.js?v=7"></script>
+<script src="js/rediseno.js?v=1"></script>
 </body>
 </html>

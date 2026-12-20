@@ -8,7 +8,7 @@
 <meta name="description" content="Desarrollador de Software Full Stack (.NET, Android, Web). Sistemas POS, ERP en la nube, asistencia biométrica y alertas antifraude para restaurantes. Disponible para home office.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f5f8ff,#070b18);--card:light-dark(#fff,#0e1630);--ink:light-dark(#0b1430,#eef2ff);--mute:light-dark(#5b6a8c,#9aa8c9);--line:light-dark(#e3ebfb,#1d2a4d);--azul:#1f5cff;--azul2:light-dark(#1b3fa8,#8fb3ff);--marino:#0b1f5c;--nar:#ff7a1a;--sombra:0 1px 2px rgba(11,31,92,.05),0 16px 36px -22px rgba(27,63,168,.35)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -21,6 +21,8 @@ a{color:var(--azul2)}
 .w{max-width:1180px;margin:0 auto;padding:0 20px}
 section{padding:72px 0}
 .sub{color:var(--mute);max-width:640px;margin:0 0 32px}
+.kick{display:inline-flex;gap:6px;font:500 13px "JetBrains Mono",monospace;color:var(--azul2);border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:99px;margin-bottom:14px}
+.kick::before{content:"//";color:var(--azul)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:14px;font-weight:700;text-decoration:none;border:1.5px solid transparent;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible{outline:3px solid #ffb37a;outline-offset:2px}
@@ -43,7 +45,7 @@ nav .links a:hover{color:#fff}
   <div class="w">
     <a class="marca" href="#inicio"><img src="img/logo-sg.webp" alt="">Javier Galaviz</a>
     <div class="links">
-      <a href="#perfil">Perfil</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a class="c" href="#contacto">Contacto</a>
+      <a href="#perfil">Perfil</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a class="c" href="#contacto">Contacto</a><a href="../">SoftGala</a>
     </div>
   </div>
 </nav>
@@ -63,7 +65,14 @@ nav .links a:hover{color:#fff}
 .b3{border-color:rgba(255,255,255,.45);color:#fff}
 .foto{justify-self:center;position:relative}
 .foto img{width:min(300px,70vw);aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 10px rgba(255,255,255,.12),0 30px 60px -20px rgba(0,0,0,.6);display:block}
-.foto .sello{position:absolute;right:-6px;bottom:24px;background:#fff;color:var(--marino);border-radius:16px;padding:10px 14px;font-weight:800;font-size:14px;box-shadow:var(--sombra);line-height:1.2}
+.term{margin-top:22px;width:min(340px,80vw);background:rgba(5,10,30,.85);border:1px solid rgba(156,194,255,.25);border-radius:14px;overflow:hidden;font:13px/1.7 "JetBrains Mono",monospace;box-shadow:0 24px 50px -24px rgba(0,0,0,.7)}
+.term .tb{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid rgba(156,194,255,.14)}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.term .tb i:nth-child(2){background:#febc2e}.term .tb i:nth-child(3){background:#28c840}
+.term pre{margin:0;padding:12px 14px;color:#d6e2ff;white-space:pre-wrap;min-height:128px}
+.term .p{color:#3ddc97}.term .v{color:#ffcb6b}
+.term .cur{display:inline-block;width:8px;height:1.1em;background:#9cc2ff;vertical-align:-3px;animation:tc 1s steps(1) infinite}@keyframes tc{50%{opacity:0}}
+.foto{display:flex;flex-direction:column;align-items:center}
+.foto .sello{position:absolute;right:-6px;top:300px;background:#fff;color:var(--marino);border-radius:16px;padding:10px 14px;font-weight:800;font-size:14px;box-shadow:var(--sombra);line-height:1.2}
 .foto .sello b{display:block;font-family:"Space Grotesk";font-size:26px;color:var(--azul)}
 .cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px;max-width:600px}
 .cifras div{border-left:3px solid #6fa8ff;padding-left:12px}
@@ -92,6 +101,7 @@ nav .links a:hover{color:#fff}
     <div class="foto">
       <img src="img/javier.webp" alt="Fotografía de Francisco Javier Alva Galaviz">
       <div class="sello"><b>SoftGala</b>Fundador</div>
+      <div class="term" aria-label="Terminal"><div class="tb"><i></i><i></i><i></i></div><pre id="term"></pre></div>
     </div>
   </div>
 </header>
@@ -103,12 +113,13 @@ nav .links a:hover{color:#fff}
 .grupo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sombra)}
 .grupo h3{font-size:15px;color:var(--azul2);margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{background:color-mix(in srgb,var(--azul) 10%,transparent);color:var(--ink);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
+.chips span{font-family:"JetBrains Mono",monospace;font-size:13px!important;background:color-mix(in srgb,var(--azul) 10%,transparent);color:var(--ink);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
 @media(max-width:820px){.perfil .w{grid-template-columns:1fr;gap:28px}}
 </style>
 <section class="perfil" id="perfil">
   <div class="w">
     <div>
+      <span class="kick">perfil</span>
       <h2>Del soporte técnico al software en producción</h2>
       <p>Empecé en 2015 en seguridad informática, redes, CCTV y soporte técnico para empresas como Grupo BIMBO y BBVA. Esa base me enseñó a resolver problemas en sitio, bajo presión y con el usuario enfrente.</p>
       <p>Hoy desarrollo productos completos bajo mi marca <b>SoftGala</b>: levanto requerimientos, diseño la arquitectura, programo, instalo con el cliente, capacito y doy soporte. Cada app se licencia con mi propio sistema y se actualiza sola desde GitHub.</p>
@@ -130,12 +141,13 @@ img.ico{object-fit:cover;background:none;box-shadow:0 8px 18px -10px rgba(11,31,
 .proy .tipo{font-size:13px;color:var(--mute);font-weight:600}
 .proy p{margin:0;color:var(--ink);font-size:15.5px}
 .tec{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.tec span{font-size:12.5px;font-weight:700;color:var(--azul2);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.tec span{font:500 12px "JetBrains Mono",monospace;color:var(--azul2);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
 .proy .ver{font-weight:700;text-decoration:none;font-size:15px}
 .estado{font-size:12.5px;font-weight:800;color:#1aa86a}
 </style>
 <section class="proyectos" id="proyectos">
   <div class="w">
+    <span class="kick">proyectos</span>
     <h2>Proyectos destacados</h2>
     <p class="sub">Sistemas que diseñé y programé de principio a fin. Varios ya trabajan todos los días en restaurantes, bares y negocios de Mexicali.</p>
     <div class="grid" id="grid"></div>
@@ -158,6 +170,7 @@ img.ico{object-fit:cover;background:none;box-shadow:0 8px 18px -10px rgba(11,31,
 </style>
 <section id="experiencia">
   <div class="w">
+    <span class="kick">experiencia</span>
     <h2>Experiencia</h2>
     <p class="sub">Más de diez años entre infraestructura, soporte y desarrollo.</p>
     <div class="linea" id="linea"></div>
@@ -201,7 +214,7 @@ footer a{color:#bcd5ff}
 <footer>
   <div class="w">
     <span>© 2026 Francisco Javier Alva Galaviz · <a href="../">SoftGala</a></span>
-    <span>Desarrollado por SoftGala · v1.0</span>
+    <span>Desarrollado por SoftGala · v2.0</span>
   </div>
 </footer>
 
@@ -246,6 +259,10 @@ const exp=[
   ['2016 – 2018','HP-DXC Technologies / BIMBO','Soporte Técnico, Redes, CCTV y Telefonía IP','Soporte en planta Grupo BIMBO y atención de tickets en ITWorks.'],
   ['2015 – 2016','Net Security','Informática Forense','Auditorías de seguridad, recuperación de información, CCTV y redes.']
 ];
+const T=[['p','$ whoami'],['','javier galaviz · full stack'],['p','$ stack --principal'],['v','C# .NET 8 · Kotlin · React · SQL'],['p','$ estado'],['','disponible para home office ✓']];
+const tEl=document.getElementById('term');
+if(tEl){const plano=T.map(x=>x[1]).join('\n').length;let n=matchMedia('(prefers-reduced-motion: reduce)').matches?plano:0;
+const pinta=()=>{let q=n,o=[];for(const [c,t] of T){if(q<=0)break;const v=t.slice(0,q);o.push(c?`<span class="${c}">${esc(v)}</span>`:esc(v));q-=t.length+1}tEl.innerHTML=o.join('\n')+'<span class="cur"></span>';if(n<plano){n+=1;setTimeout(pinta,n%18?38:260)}};pinta();}
 document.getElementById('linea').innerHTML=exp.map(([f,e,p,d,a])=>`<div class="exp${a?' act':''}"><div class="f">${esc(f)}</div><div><h3>${esc(e)}</h3><div class="p">${esc(p)}</div><p>${esc(d)}</p></div></div>`).join('');
 }
 </script>
