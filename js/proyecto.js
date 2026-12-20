@@ -51,9 +51,11 @@
   <section class="bloque" id="como-funciona">
     <div class="contenedor">
       <div class="encabezado centro aparece"><span class="kicker">cómo funciona</span><h2>Así trabaja ${p.nombre}</h2><p>El recorrido completo, paso a paso.</p></div>
-      <ol class="pr-pasos" style="--n:${Math.min(pasos.length, 5)}">
+      ${pasos.some(s => s[2]) ? `<ol class="pr-pasos-foto">
+        ${pasos.map((s, k) => `<li class="pr-pf aparece" style="--i:${k}"><figure class="pr-pf-img">${s[2] ? `<img src="assets/portafolio/${s[2]}" alt="${s[0]}" loading="lazy">` : ''}</figure><div class="pr-pf-txt"><span class="pr-num">${k + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('')}
+      </ol>` : `<ol class="pr-pasos" style="--n:${Math.min(pasos.length, 5)}">
         ${pasos.map((s, k) => `<li class="pr-paso" style="--i:${k}"><span class="pr-num">${k + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}
-      </ol>
+      </ol>`}
     </div>
   </section>` : ''}
 
